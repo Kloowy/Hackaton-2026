@@ -1,0 +1,16 @@
+# Secrets & local runtime state (NEVER commit to Git!)
+.api_key
+.env
+.env.local
+
+# Python virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.log
