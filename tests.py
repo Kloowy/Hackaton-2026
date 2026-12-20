@@ -107,7 +107,7 @@ def run_unit_and_security_tests() -> None:
 def run_live_tests(base_url: str) -> None:
     base = base_url.rstrip("/")
     headers = {"Authorization": f"Bearer {API_KEY}", "Content-Type": "application/json"}
-    img_path = Path(r"C:\Users\user\.gemini\antigravity\brain\c8525989-e255-4706-8836-9f1dee684c43\handwriting_1_1797712524334.jpg")
+    img_path = Path(__file__).parent / "benchmarks" / "samples" / "handwriting_1.jpg"
 
     print(f"\n=== [2] LIVE END-TO-END TESTS ({base}) ===")
     with httpx.Client(timeout=180.0) as c:

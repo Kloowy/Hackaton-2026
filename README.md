@@ -100,14 +100,20 @@ powershell -ExecutionPolicy Bypass -File .\start_local_server.ps1
 
 ```text
 moldova-sovereign-llm/
-├── server.py                  # Hardened FastAPI v3.1 server (all 5 9th-grade exams + Swagger + /llms.txt + /api/metrics)
-├── math_checker.py            # Deterministic SymPy verifier (multi-root, +C, equations, wrong-step locator)
-├── romanian_checker.py        # Deterministic Moldovan norm/calque/pleonasm/paronym linter (<1ms, native & alolingvi)
-├── history_checker.py         # Deterministic ANCE 9th-grade chronology, dates & Subiectul III rubric verifier (<1ms)
-├── tests.py                   # Offline security/unit assertions (9/9) + live HTTPS end-to-end test suite (9/9)
-├── API_DOCS.md                # Full AI-agent integration spec (TypeScript client, UI state machine, RAG contract)
-├── start_local_server.ps1     # One-command launcher (Ollama Vulkan + FastAPI + Cloudflare Tunnel)
-├── requirements.txt           # Minimal pinned Python dependencies (5 packages)
-├── .gitignore                 # Protects .api_key, .venv, caches
-└── benchmarks/                # Reproducible benchmark scripts + raw JSON logs + summary.json
+├── server.py                       # Hardened FastAPI v3.1 server (all 5 9th-grade exams + Swagger + /llms.txt + /api/metrics)
+├── math_checker.py                 # Deterministic SymPy verifier (multi-root, +C, equations, wrong-step locator)
+├── romanian_checker.py             # Deterministic Moldovan norm/calque/pleonasm/paronym linter (<1ms, native & alolingvi)
+├── history_checker.py              # Deterministic ANCE 9th-grade chronology, dates & Subiectul III rubric verifier (<1ms)
+├── tests.py                        # Offline security/unit assertions (9/9) + live HTTPS end-to-end test suite (9/9)
+├── API_DOCS.md                     # Full AI-agent integration spec (TypeScript client, UI state machine, RAG contract)
+├── FULL_BENCHMARK_REPORT.md        # Complete 347-evaluation master benchmark report (models, ablations, load, TCO)
+├── PRESENTATION_MASTER_PACK.md     # Slide-by-slide 10-min pitch pack + ТЗ 100-pt audit + 12 jury Q&A answers
+├── docs/
+│   ├── DEFENSE_PLAYBOOK.md         # Live demo runbook & extra technical jury Q&A playbook
+│   └── MODEL_SELECTION_DEEP_DIVE.md# Full per-case 5-model BAC Math, Romanian & Handwriting OCR tournament report
+├── start_local_server.ps1          # One-command launcher (Ollama Vulkan + FastAPI + Cloudflare Tunnel)
+├── .env.example                    # Environment variables template (no secrets)
+├── requirements.txt                # Minimal pinned Python dependencies (5 packages)
+├── .gitignore                      # Protects .api_key, .venv, caches
+└── benchmarks/                     # Reproducible scripts + raw JSON logs + summary.json + handwriting sample photos
 ```
