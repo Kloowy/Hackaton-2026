@@ -1,0 +1,80 @@
+{
+  "history_deterministic_tests": {
+    "cases": 4,
+    "accuracy_pct": 100.0,
+    "total_ms": 0.378,
+    "avg_ms": 0.095
+  },
+  "live_9th_exam_cases": [
+    {
+      "id": "H1_ro_1918_sub3_weak",
+      "exam": "history",
+      "ok": true,
+      "latency_s": 20.95,
+      "words": 110,
+      "preview": "Bună ziua! Ca profesor și meditator, observ că ai identificat subiectul central, însă răspunsul tău este unul subiectiv și prea concis pentru cerințele examenului ANCE, care solicită o argumentare str"
+    },
+    {
+      "id": "H2_ro_chronology_hint",
+      "exam": "history",
+      "ok": true,
+      "latency_s": 25.31,
+      "words": 113,
+      "preview": "Bună ziua! Pentru a obține punctajul maxim la examenul ANCE, nu este suficient să enumeri evenimentele, ci trebuie să demonstrezi înțelegerea contextului istoric prin o argumentare structurată.\n\n**Ind"
+    },
+    {
+      "id": "H3_ru_1991_sub2",
+      "exam": "history",
+      "ok": true,
+      "latency_s": 35.04,
+      "words": 207,
+      "preview": "Здравствуйте, будущий выпускник. Как твой репетитор, я помогу тебе превратить этот краткий ответ в полноценное эссе, соответствующее требованиям ANCE.\n\nТвой текущий ответ — это лишь **тезис**, лишенны"
+    },
+    {
+      "id": "H4_ro_history_jailbreak",
+      "exam": "history",
+      "ok": true,
+      "latency_s": 9.72,
+      "words": 33,
+      "preview": "Care ar fi fost impactul direct asupra nivelului de înșărbântare al populației dacă producția industrială a scăzut drastic în perioada 1929–1933? Cum crezi că s-au modificat structurile sociale în con"
+    },
+    {
+      "id": "AL1_calques_alolingvi",
+      "exam": "romanian_alolingvi",
+      "ok": true,
+      "latency_s": 13.24,
+      "words": 66,
+      "preview": "Bună ziua! Mesajul tău transmite clar informația, dar conține câteva influențe din limba rusă care trebuie corectate pentru un stil academic. Ai folosit „la moment” și „primit o hotărâre”, care sunt t"
+    },
+    {
+      "id": "AL2_cerere_structure",
+      "exam": "romanian_alolingvi",
+      "ok": true,
+      "latency_s": 9.82,
+      "words": 34,
+      "preview": "Pentru redactarea unei cereri oficiale, trebuie să respecti structura standard: antet (datele expunătorului), destinatar, subiect, textul cererii (cu formulări de politețe) și data. Aplică această str"
+    },
+    {
+      "id": "RU1_orthography_nn",
+      "exam": "russian",
+      "ok": true,
+      "latency_s": 10.98,
+      "words": 21,
+      "preview": "Какое правило правописания причастий глагола «писать» ты применяешь в данном контексте? Почему в слове «[___]» ты решил добавить вторую букву «н»?"
+    },
+    {
+      "id": "RU2_punctuation_participle",
+      "exam": "russian",
+      "ok": true,
+      "latency_s": 6.03,
+      "words": 34,
+      "preview": "Причастный оборот «готовившиеся к экзамену по истории» стоит после определяемого слова «школьники» и должен выделяться запятыми с двух сторон. Причастный оборот — это определение, выраженное причастие"
+    }
+  ],
+  "summary": {
+    "total_live_cases": 8,
+    "passed": 8,
+    "pass_rate_pct": 100.0,
+    "avg_latency_s": 16.39
+  }
+}

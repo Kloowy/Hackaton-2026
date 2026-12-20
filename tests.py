@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Automated self-test suite for Moldova Sovereign AI Tutor API (v3.0).
+Automated self-test suite for Moldova Sovereign AI Tutor API (v3.1).
   1) Offline unit & security assertions: python tests.py
   2) Full live HTTPS API verification : python tests.py --live https://<TUNNEL_URL>
 """
@@ -14,9 +14,10 @@ from pathlib import Path
 
 import httpx
 
+from history_checker import check_chronology, check_history_argument_rubric
 from math_checker import check_math_attempt
 from romanian_checker import check_romanian_text
-from server import API_KEY, answer_leaked_in_hint, resolve_model
+from server import API_KEY, answer_leaked_in_hint, redact_leaked_answer, resolve_model
 
 
 def run_unit_and_security_tests() -> None:
@@ -85,12 +86,22 @@ def run_unit_and_security_tests() -> None:
         assert expected_rule in rules_hit, f"Missed Romanian rule {expected_rule} in {rules_hit}"
     print(f"  [PASS] Romanian BAC deterministic checker caught {ro_rep['flag_count']} norm/calque/pleonasm traps in <1ms")
 
-    # 8. Anti-leak guard & model alias mapping
+    # 8. Anti-leak guard (single & multi-item) & model alias mapping
     assert answer_leaked_in_hint("Răspunsul final este x = 8.", "8", "2x - 6 = 10", "x = 2") is True
     assert answer_leaked_in_hint("Ce semn primește -6 când îl muți în dreapta?", "8", "2x - 6 = 10", "x = 2") is False
+    assert answer_leaked_in_hint("Почему в слове «написанная» одна н?", "написанная, серебряная", "написа(н/нн)ая", "написаная") is True
+    redacted = redact_leaked_answer("Почему в слове «написанная» одна н?", "написанная, серебряная", "написа(н/нн)ая", "написаная")
+    assert "написанная" not in redacted and "[___]" in redacted
     assert resolve_model("gpt-4o") == "gemma4:12b"
     assert resolve_model("gpt-4o-mini") == "gemma4:e4b"
-    print("  [PASS] Anti-leak guard & OpenAI SDK model mapping")
+    print("  [PASS] Anti-leak guard (single + multi-item) & OpenAI SDK model mapping")
+
+    # 9. History ANCE deterministic chronology, dates & Subiectul III rubric checker
+    assert check_chronology(["1918", "1929", "1940", "1991"], ["1918", "1929", "1940", "1991"])["is_correct"] is True
+    assert check_chronology(["1918", "1929", "1940", "1991"], ["1918", "1940", "1929", "1991"])["is_correct"] is False
+    h_weak = check_history_argument_rubric("Unirea a fost importantă.", lang="ro", min_arguments=3, expected_years=["1918"])
+    assert h_weak["rubric_structure_ok"] is False and len(h_weak["issues_ro"]) >= 4
+    print("  [PASS] History ANCE 9th-grade chronology, dates & Subiectul III rubric checker")
 
 
 def run_live_tests(base_url: str) -> None:
@@ -101,8 +112,10 @@ def run_live_tests(base_url: str) -> None:
     print(f"\n=== [2] LIVE END-TO-END TESTS ({base}) ===")
     with httpx.Client(timeout=180.0) as c:
         r = c.get(f"{base}/health")
-        assert r.status_code == 200 and r.json()["version"] == "3.0.0"
-        print("  [1/8] GET /health                -> 200 OK (v3.0.0)")
+        assert r.status_code == 200 and r.json()["version"] == "3.1.0"
+        rs = c.get(f"{base}/api/subjects")
+        assert rs.status_code == 200 and len(rs.json()["subjects"]) == 5
+        print("  [1/9] GET /health + /api/subjects -> 200 OK (v3.1.0, all 5 official 9th-grade exams)")
 
         assert c.get(f"{base}/v1/models").status_code == 401
         assert c.get(f"{base}/v1/models", headers=headers).status_code == 200
@@ -168,7 +181,23 @@ def run_live_tests(base_url: str) -> None:
         assert r_oai.status_code == 200
         r_met = c.get(f"{base}/api/metrics", headers=headers)
         assert r_met.status_code == 200 and r_met.json()["llm_calls"] >= 3
-        print(f"  [8/8] OpenAI SDK ('gpt-4o' alias) + /api/metrics -> 200 OK (saved=${r_met.json()['estimated_foreign_api_usd_saved']})")
+        print(f"  [8/9] OpenAI SDK ('gpt-4o' alias) + /api/metrics -> 200 OK (saved=${r_met.json()['estimated_foreign_api_usd_saved']})")
+
+        r_hist = c.post(
+            f"{base}/api/evaluate-history",
+            headers=headers,
+            json={
+                "problem": "Subiectul III: Argumentați în 3 alineate importanța Marii Uniri din 1918.",
+                "student_text": "Unirea a fost un eveniment important.",
+                "lang": "ro",
+                "level": 1,
+                "min_arguments": 3,
+                "expected_years": ["1918"],
+                "rubric_only": True,
+            },
+        )
+        assert r_hist.status_code == 200 and r_hist.json()["rubric_check"]["rubric_structure_ok"] is False
+        print("  [9/9] POST /api/evaluate-history -> 200 OK (ANCE chronology/rubric check)")
 
     print("\nALL UNIT, SECURITY & LIVE END-TO-END TESTS PASSED 100%!")
 

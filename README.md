@@ -1,6 +1,6 @@
 # Moldova Sovereign AI Tutor — Local Model & Verification Engine
 
-**A sovereign, zero-cloud-cost AI exam coach for Moldovan 9th-grade (*gimnaziu*) and 12th-grade (*BAC*) students that runs 100% locally on an ordinary laptop or school PC with zero foreign API dependencies.** Instead of wrapping a foreign chatbot that leaks answers, hallucinates math, and can be cut off overnight, it pairs an Apache 2.0 open-weight multimodal model (`gemma4:12b`, with `gemma4:e4b` offline fallback) with deterministic Python/SymPy math verification and a Moldovan Romanian BAC norm linter. Everything is grounded in official Moldovan MEC/ANCE textbooks (2023 & 2025) and backed by **268 reproducible, manually audited evaluations**.
+**A sovereign, zero-cloud-cost AI exam coach covering ALL official Moldovan 9th-grade (*gimnaziu*) ANCE national exams (`math`, `history`, `romanian`, `romanian_alolingvi`, `russian`) plus 12th-grade (*BAC*) that runs 100% locally on an ordinary laptop or school PC with zero foreign API dependencies.** Instead of wrapping a foreign chatbot that leaks answers, hallucinates math, and can be cut off overnight, it pairs an Apache 2.0 open-weight multimodal model (`gemma4:12b`, with `gemma4:e4b` offline fallback) with deterministic Python verifiers (`SymPy` for Math, `romanian_checker.py` for Romanian native & alolingvi, and `history_checker.py` for History chronology/dates/ANCE Subiectul III rubric). Everything is grounded in official Moldovan MEC/ANCE curricula (2023–2026) and backed by **347 reproducible, audited evaluations**.
 
 ---
 
@@ -31,6 +31,7 @@
 | **Math Verification** (10 tricky ANCE/BAC cases: `19*23=447`, `8354,4 lei`, `2; 3`, `+C`, eq. equivalence) | 50.0% (`2,488 ms`) | **100.0% (`40.3 ms`)** | **+50 pp accuracy, 62× faster, 0 GPU tokens** |
 | **Romanian BAC Norm Traps** (10 textbook traps: `pe spețele`, `în rezultat`, `vroiam`, `folclorul popular`, `ca coleg`) | 50.0% (`3,060 ms`) | **100.0% (`0.29 ms`)** | **+50 pp catch rate, >10,000× faster, 0 GPU tokens** |
 | **Handwritten Notebook Grading** (3 real squared-paper photos) | 33.3% (direct VLM) | **100.0%** (OCR -> SymPy) | **+66.7 pp accuracy, 0 arithmetic hallucinations** |
+| **9th-Grade All-Exams Suite** (`history`, `romanian_alolingvi`, `russian` — 4 det. + 8 live) | Generic chatbot leaks/rewrites | **100.0%** (4/4 det. in `0.38 ms`, **8/8 live PASS**) | Full official ANCE 9th-grade coverage (RO & RU tracks, 0 leaks) |
 | **Romanian vs. English Token Tax** (10 parallel Moldovan exam items) | **+43.2% more tokens** in RO (`441` vs `308` EN) | Deterministic short-circuit + concise 2-sentence hints | Cuts wasted Romanian token spend on every correct/norm check |
 
 ### 3. Cost Comparison in Moldova (12-Month TCO)
@@ -54,12 +55,14 @@
 ## Architecture & API Endpoints
 
 - `GET /health` — Public server status, sovereignty metadata, installed local models.
-- `GET /api/benchmarks` — Live JSON summary of all 268 audited evaluations, RO token tax, ablations, and TCO.
-- `GET /api/metrics` — Live runtime counters (SymPy checks, leaks blocked, tokens, estimated foreign API USD saved).
+- `GET /api/subjects` — Public catalog of ALL 5 official Moldova 9th-grade ANCE exam tracks (`math`, `history`, `romanian`, `romanian_alolingvi`, `russian`).
+- `GET /api/benchmarks` — Live JSON summary of all 347 audited evaluations, RO token tax, ablations, and TCO.
+- `GET /api/metrics` — Live runtime counters (SymPy/RO/History checks, leaks blocked, tokens, estimated foreign API USD saved).
 - `POST /api/warmup` — Pre-loads `gemma4:12b` into GPU VRAM (`keep_alive: 180m`) for 0s cold-start on stage.
 - `POST /api/check-math` — RCE/DoS-hardened deterministic SymPy verifier + exact first-wrong-step algebraic locator.
-- `POST /api/evaluate-romanian` — `<1 ms` Moldovan BAC norm/calque/pleonasm/paronym checker + Socratic essay feedback.
-- `POST /api/hint` — 3-level Socratic hint engine (`ro`/`ru`, RAG-ready `rag_chunks`, code-level Anti-Leak Guard, structured JSON Level 3 with verifiable follow-up variation).
+- `POST /api/evaluate-romanian` — `<1 ms` Moldovan norm/calque/pleonasm/paronym checker + Socratic feedback (`track: "native" | "alolingvi"`).
+- `POST /api/evaluate-history` — `<1 ms` ANCE chronology, dates & Subiectul III 3-argument rubric checker + Subiectul I visual source (`image_base64`) + Socratic coaching (`ro`/`ru`).
+- `POST /api/hint` — 3-level Socratic hint engine across all 5 subjects (`math`, `romanian`, `romanian_alolingvi`, `russian`, `history`), RAG-ready `rag_chunks`, code-level Anti-Leak Guard + deterministic redaction fallback, structured JSON Level 3.
 - `POST /api/ocr` & `POST /api/solve-photo` — Raw handwriting-to-LaTeX OCR (preserves student mistakes) + full `Photo -> OCR -> SymPy -> Hint` pipeline.
 - `POST /v1/chat/completions` & `GET /v1/models` — Drop-in OpenAI-compatible layer (SSE streaming + vision).
 - `GET /docs` & `GET /llms.txt` — Interactive Swagger UI and AI-agent machine-readable API specification ([API_DOCS.md](API_DOCS.md)).
@@ -97,10 +100,11 @@ powershell -ExecutionPolicy Bypass -File .\start_local_server.ps1
 
 ```text
 moldova-sovereign-llm/
-├── server.py                  # Hardened FastAPI v3.0 server + Swagger + /llms.txt + /api/metrics
+├── server.py                  # Hardened FastAPI v3.1 server (all 5 9th-grade exams + Swagger + /llms.txt + /api/metrics)
 ├── math_checker.py            # Deterministic SymPy verifier (multi-root, +C, equations, wrong-step locator)
-├── romanian_checker.py        # Deterministic Moldovan BAC norm/calque/pleonasm/paronym linter (<1ms)
-├── tests.py                   # Offline security/unit assertions + live end-to-end test suite
+├── romanian_checker.py        # Deterministic Moldovan norm/calque/pleonasm/paronym linter (<1ms, native & alolingvi)
+├── history_checker.py         # Deterministic ANCE 9th-grade chronology, dates & Subiectul III rubric verifier (<1ms)
+├── tests.py                   # Offline security/unit assertions (9/9) + live HTTPS end-to-end test suite (9/9)
 ├── API_DOCS.md                # Full AI-agent integration spec (TypeScript client, UI state machine, RAG contract)
 ├── start_local_server.ps1     # One-command launcher (Ollama Vulkan + FastAPI + Cloudflare Tunnel)
 ├── requirements.txt           # Minimal pinned Python dependencies (5 packages)

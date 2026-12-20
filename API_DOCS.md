@@ -1,7 +1,7 @@
-# MOLDOVA SOVEREIGN AI TUTOR API (v3.0) - AI AGENT INTEGRATION SPECIFICATION
+# MOLDOVA SOVEREIGN AI TUTOR API (v3.1) - AI AGENT INTEGRATION SPECIFICATION
 
 > **TARGET READER: AI CODING AGENT (Frontend / Full-Stack / RAG Integrator)**
-> This document is the single source of truth for integrating with the **Moldova Sovereign AI Tutor API (v3.0)**. Every endpoint path, HTTP method, header, Pydantic constraint, JSON field name, nullability rule, timeout budget, and UI/RAG workflow below matches the running FastAPI production server verbatim. Do NOT guess or invent fields outside this specification.
+> This document is the single source of truth for integrating with the **Moldova Sovereign AI Tutor API (v3.1)** covering **ALL official Moldova 9th-grade (*gimnaziu*) ANCE national exams** (`math`, `history`, `romanian`, `romanian_alolingvi`, `russian`) + 12th-grade BAC. Every endpoint path, HTTP method, header, Pydantic constraint, JSON field name, nullability rule, timeout budget, and UI/RAG workflow below matches the running FastAPI production server verbatim. Do NOT guess or invent fields outside this specification.
 
 ---
 
@@ -16,7 +16,8 @@ SOVEREIGN_API_KEY=<YOUR_API_KEY>
 - **Note on Tunnel URL:** `SOVEREIGN_API_BASE_URL` is a Cloudflare Quick Tunnel forwarding to `http://127.0.0.1:8080` on a local GPU machine in Moldova. Always store `SOVEREIGN_API_BASE_URL` and `SOVEREIGN_API_KEY` in environment variables (e.g. `NEXT_PUBLIC_API_BASE_URL` / `VITE_API_BASE_URL` or server-side `.env`) so changing the tunnel URL requires zero code edits.
 - **Machine-readable live discovery:**
   - `GET {BASE_URL}/health` -> public JSON server status & installed models (no auth required)
-  - `GET {BASE_URL}/api/benchmarks` -> public JSON of all 268 audited evaluations, RO token tax, ablations, & Moldova TCO (no auth required)
+  - `GET {BASE_URL}/api/subjects` -> public catalog of ALL 5 official Moldova 9th-grade ANCE exam tracks (no auth required)
+  - `GET {BASE_URL}/api/benchmarks` -> public JSON of all 347 audited evaluations, RO token tax, ablations, & Moldova TCO (no auth required)
   - `POST {BASE_URL}/api/warmup` -> pre-loads `gemma4:12b` into VRAM (`keep_alive: 180m`) for 0s cold-start on stage (requires auth)
   - `GET {BASE_URL}/openapi.json` -> live OpenAPI 3.1 JSON schema (no auth required)
   - `GET {BASE_URL}/docs` -> interactive Swagger UI (no auth required)
@@ -73,9 +74,10 @@ Missing or invalid keys return `HTTP 401`:
 Copy this file verbatim into a TypeScript/React/Next.js/Vite project:
 
 ```ts
-// sovereignApi.ts - Exact TypeScript contracts for Moldova Sovereign AI Tutor API v3.0
+// sovereignApi.ts - Exact TypeScript contracts for Moldova Sovereign AI Tutor API v3.1
 
-export type Subject = "math" | "romanian";
+export type Subject = "math" | "romanian" | "romanian_alolingvi" | "russian" | "history";
+export type RomanianTrack = "native" | "alolingvi";
 export type Language = "ro" | "ru";
 export type HintLevel = 1 | 2 | 3;
 export type MathStatus = "green" | "yellow" | "red";
@@ -149,7 +151,8 @@ export interface RomanianNormReport {
 export interface EvaluateRomanianRequest {
   student_text: string;        // 2..6000 chars
   topic_or_prompt?: string;    // max 2000 chars
-  level?: 1 | 2;               // 1 = short Socratic questions, 2 = 2-block BAC rubric feedback (never writes full essay)
+  track?: RomanianTrack;       // "native" (RO-language schools) | "alolingvi" (RU/minority schools, CECRL B1 9th-grade exam)
+  level?: 1 | 2;               // 1 = short Socratic questions, 2 = 2-block ANCE rubric feedback (never writes full essay)
   textbook_context?: string | null;
   rag_chunks?: string[] | null;
   norm_only?: boolean;         // true = <1ms deterministic grammar/calque/pleonasm check only (no LLM call)
@@ -159,7 +162,46 @@ export interface EvaluateRomanianRequest {
 export interface EvaluateRomanianResponse {
   norm_check: RomanianNormReport;
   feedback: string | null;     // null only when norm_only === true
+  track: RomanianTrack;
   level: 1 | 2;
+  model: string;
+  latency_s: number;
+  tokens_per_sec: number;
+}
+
+export interface EvaluateHistoryRequest {
+  student_text: string;        // 2..6000 chars (Subiectul I/II/III answer)
+  problem: string;             // max 3000 chars
+  lang?: Language;             // "ro" | "ru"
+  level?: 1 | 2;               // 1 = Socratic hints, 2 = ANCE rubric breakdown (reasoning + concrete example + paragraphs)
+  min_arguments?: number;      // 1..5 (default 3 for ANCE Subiectul III; use 1 for short source items)
+  expected_years?: string[] | null;  // e.g. ["1918", "1991"]
+  expected_order?: string[] | null;  // e.g. ["C", "A", "D", "B"]
+  student_order?: string[] | null;   // e.g. ["C", "D", "A", "B"]
+  image_base64?: string | null;      // optional Subiectul I visual source (map/photo/stamp/chart)
+  textbook_context?: string | null;
+  rag_chunks?: string[] | null;
+  rubric_only?: boolean;       // true = <1ms deterministic chronology/dates/rubric check only
+  fast?: boolean;
+}
+
+export interface EvaluateHistoryResponse {
+  rubric_check: {
+    rubric_structure_ok: boolean;
+    status: MathStatus;
+    word_count: number;
+    paragraph_count: number;
+    expected_min_arguments: number;
+    causal_connectors_count: number;
+    years_cited: string[];
+    chronology_check: Record<string, unknown> | null;
+    dates_check: Record<string, unknown> | null;
+    issues_ro: string[];
+    issues_ru: string[];
+  };
+  feedback: string | null;
+  level: 1 | 2;
+  lang: Language;
   model: string;
   latency_s: number;
   tokens_per_sec: number;
@@ -294,6 +336,14 @@ export class SovereignTutorClient {
 
   evaluateRomanian(body: EvaluateRomanianRequest) {
     return this.request<EvaluateRomanianResponse>("/api/evaluate-romanian", { method: "POST", body: JSON.stringify(body) }, 90000);
+  }
+
+  evaluateHistory(body: EvaluateHistoryRequest) {
+    return this.request<EvaluateHistoryResponse>("/api/evaluate-history", { method: "POST", body: JSON.stringify(body) }, 90000);
+  }
+
+  getSubjects() {
+    return this.request<Record<string, unknown>>("/api/subjects", { method: "GET" }, 10000);
   }
 
   ocrPhoto(body: OcrRequest) {

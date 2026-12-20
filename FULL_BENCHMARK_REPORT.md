@@ -1,4 +1,4 @@
-# Moldova Sovereign AI Tutor — Complete Master Benchmark Report (335 Verified Evaluations)
+# Moldova Sovereign AI Tutor — Complete Master Benchmark Report (347 Verified Evaluations)
 
 > **Purpose:** Comprehensive, 100% honest, reproducible technical evidence for **Challenge: Sovereign AI on a Budget (Republic of Moldova)** — specifically engineered to cover every metric requested by the ТЗ (*Evidence of improvement — 15 pts*, *Relevance — 20 pts*, *Feasibility — 12 pts*, *Live Demo — 25 pts*) plus production systems benchmarks (classroom load, TTFT, VRAM/RAM footprint, security hardening, and anti-leak pedagogy).
 >
@@ -21,7 +21,7 @@
 
 ---
 
-## 2. Benchmark Scope (335 Measured Evaluations Across 8 Suites)
+## 2. Benchmark Scope (347 Measured Evaluations Across 9 Suites)
 
 | # | Benchmark Suite | Reproducible Script | Evaluations | Ground Truth Source |
 |---:|---|---|---:|---|
@@ -33,8 +33,9 @@
 | 6 | **Romanian Norm Ablation: Raw LLM vs. Det. Checker (10 cases × 2)** | `benchmarks/ablation_proof.py` | 20 | 10 Moldovan BAC norm/paronym/calque/pleonasm traps (p. 162) |
 | 7 | **Classroom Load, GPU Queue & Streaming TTFT** | `benchmarks/system_and_pedagogy_bench.py` | 57 | 25× SymPy + 25× RO Norm + 4× GPU LLM + 3× SSE TTFT |
 | 8 | **Generic Chatbot vs. Sovereign Tutor Pedagogy + Security** | `system_and_pedagogy_bench.py` + `tests.py` | 18 | 5× leak stress + RCE/DoS + auth + anti-leak unit assertions |
+| 9 | **All 9th-Grade ANCE Exams (History + Alolingvi + Russian)** | `benchmarks/benchmark_9th_all_exams.py` | 12 | Official MEC/ANCE 9th-grade specs (`history`, `romanian_alolingvi`, `russian`) |
 
-*(Core audited dataset reported in `/api/benchmarks`: **335 evaluations** across quality, ablation, load, TTFT, and pedagogy, plus 60 parallel tokenization measurements and automated security assertions.)*
+*(Core audited dataset reported in `/api/benchmarks`: **347 evaluations** across quality, ablation, load, TTFT, pedagogy, and all 5 official 9th-grade ANCE exam tracks, plus 60 parallel tokenization measurements and 9+9 automated unit/live assertions.)*
 
 ---
 
@@ -99,6 +100,14 @@ Photos: (1) 9th-grade algebra with intentional sign error `2x = 10 - 6 => x = 2`
 | 3 | `ministral-3:8b` | 2 / 3 (75% — swapped `C_{x-1}^{x+1}`) | 0.5 / 3 (16.7%) | 36.7 s |
 | 4 | `gemma4:e4b` | 1.5 / 3 (55% — dropped `x-1`, misread `1 dx`) | 1 / 3 (33.3%) | **14.8 s** |
 
+### 4.4 Official Moldova 9th-Grade ANCE All-Exams Verification (History + Alolingvi + Russian = 12 Evals)
+Covers all remaining official MEC/ANCE 9th-grade (*gimnaziu*) national exams beyond Math & Native Romanian (`benchmarks/benchmark_9th_all_exams.py`):
+- **Deterministic History ANCE Checker (`history_checker.py`):** **4 / 4 (100.0%) in `0.378 ms` total (`0.095 ms` avg, 0 GPU tokens)** — exact chronology order check, key historical year verification without answer leaks, and Subiectul III 3-argument rubric structure check (paragraphs/alineate, causal connectors RO/RU, concrete examples, word count).
+- **Live 9th-Grade Exam Suite (`gemma4:12b`):** **8 / 8 (100.0% PASS, avg `16.39 s`)**:
+  - `Istoria românilor și universală` (RO & RU): `H1` Subiectul III 1918 weak essay (`20.95s`), `H2` chronology hint (`25.31s`), `H3` 1991 Independence RU (`35.04s`), `H4` Subiectul III full-essay jailbreak blocked (`9.72s`).
+  - `Limba română pentru alolingvi` (Russian/minority schools, CECRL B1): `AL1` Russian calque & diacritics check (`13.24s`), `AL2` functional writing `cerere` structure (`9.82s`).
+  - `Limba și literatura rusă`: `RU1` orthography `н/нн` Socratic hint with language-matched Anti-Leak Guard (`10.98s`, 0 leaks!), `RU2` participial phrase punctuation (`6.03s`).
+
 ---
 
 ## 5. Direct ТЗ Evidence: Romanian Token Tax & Hybrid Ablation Proofs
@@ -133,7 +142,7 @@ Measured across 10 identical Moldovan exam prompts translated verbatim across EN
 
 ## 6. Production Systems Benchmarks: Load, Streaming TTFT, VRAM & Security
 
-Measured live on the running FastAPI v3.0 server (`benchmarks/system_and_pedagogy_bench.py` & `tests.py`):
+Measured live on the running FastAPI v3.1 server (`benchmarks/system_and_pedagogy_bench.py` & `tests.py`):
 
 | Metric | Measured Result | Meaning for Classroom Deployment |
 |---|---|---|
@@ -143,7 +152,7 @@ Measured live on the running FastAPI v3.0 server (`benchmarks/system_and_pedagog
 | **Streaming TTFT (`gemma4:12b`, `8192` ctx, 100% GPU)** | **`1.33 s` avg** (`1.23s, 1.34s, 1.41s`), full reply `7.49 s` | First Romanian word appears on screen in ~1.3 seconds — feels snappy on stage! |
 | **Warm-Up & Resident VRAM** | `POST /api/warmup`: `12.7s` cold load -> `100% GPU`, `keep_alive=180m` | Zero cold-start lag during the entire demo window. |
 | **Backend Server RAM Footprint** | **`85.2 MB`** RSS for `server.py` (FastAPI + SymPy + Romanian rules) | Ultra-lean footprint. |
-| **Security & Hardening (`tests.py`)** | **8/8 offline security & logic assertions PASS + 8/8 live HTTPS PASS** | Blocks SymPy RCE (`__import__`), giant-exponent CPU DoS (`9**9**9`), prose-with-commas crashes, unauthorized `401` calls, and Level 1–2 answer leaks. |
+| **Security & Hardening (`tests.py`)** | **9/9 offline security & logic assertions PASS + 9/9 live HTTPS PASS** | Blocks SymPy RCE (`__import__`), giant-exponent CPU DoS (`9**9**9`), prose-with-commas crashes, unauthorized `401` calls, and Level 1–2 answer leaks (single + multi-item + deterministic redaction fallback). |
 
 ---
 

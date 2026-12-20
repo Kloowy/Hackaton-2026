@@ -1,6 +1,6 @@
 {
   "hardware": "Intel Core Ultra 7 258V, Intel Arc 140V iGPU (17.2 GiB Vulkan VRAM), 31.5 GB RAM, Windows 11 (0 EUR/month cloud cost)",
-  "total_audited_evaluations": 335,
+  "total_audited_evaluations": 347,
   "cross_domain_leaderboard": [
     {
       "rank": 1,
@@ -583,5 +583,17 @@
         }
       ]
     }
+  },
+  "ninth_grade_all_exams": {
+    "total_live_cases": 8,
+    "passed": 8,
+    "pass_rate_pct": 100.0,
+    "avg_latency_s": 16.39
+  },
+  "history_deterministic_check": {
+    "cases": 4,
+    "accuracy_pct": 100.0,
+    "total_ms": 0.378,
+    "avg_ms": 0.095
   }
 }
