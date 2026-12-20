@@ -1,0 +1,49 @@
+{
+  "model": "gemma4:12b",
+  "avg_wall_s": 17.48,
+  "avg_tps": 18.3,
+  "results": [
+    {
+      "id": "HW1_ocr_algebra_raw",
+      "content": "$Ex. 1$\n$2x - 6 = 10$\n$2x = 10 - 6$\n$2x = 4 \\Rightarrow x = 2$\n\n$Ex. 2 \\quad x^2 - 5x + 6 = 0$\n$\\Delta = (-5)^2 - 4 \\cdot 1 \\cdot 6 = 25 - 24 = 1$\n$x_1 = \\frac{(5 - 1)}{2} = 2, \\quad x_2 = \\frac{(5 + 1)}{2} = 3$",
+      "wall_s": 21.85,
+      "eval_tokens": 138,
+      "tps": 25.5
+    },
+    {
+      "id": "HW2_grade_algebra_ro",
+      "content": "Exercițiul 1 este rezolvat corect, toate pașii de calcul sunt justi. În Exercițiul 2, elevul a făcut o greșeală la calculul discriminantului ($\\Delta$). În loc să calculeze $(-5)^2 - 4 \\cdot 1 \\cdot 6$, a folosit greșit coeficientul $a$ sau a calculat greșit produsul $4 \\cdot 1 \\cdot 6$.",
+      "wall_s": 14.42,
+      "eval_tokens": 99,
+      "tps": 14.1
+    },
+    {
+      "id": "HW3_ocr_integral_bac",
+      "content": "Вот точная транскрипция рукописного решения в формате LaTeX:\n\n**Заголовок:**\n$$\\text{BAC - Integrala}$$\n\n**Решение:**\n$$I = \\int_{1}^{e} \\frac{4 \\ln x - x}{x} \\, dx$$\n$$= \\int_{1}^{e} \\frac{4 \\ln x}{x} \\, dx - \\int_{1}^{e} 1 \\, dx$$\n$$= 4 \\cdot \\left[ \\frac{(\\ln x)^2}{2} \\right]_{1}^{e} - [x]_{1}^{e}$$\n$$= 2(1 - 0) - (e - 1) = 3 - e$$",
+      "wall_s": 15.49,
+      "eval_tokens": 157,
+      "tps": 19.1
+    },
+    {
+      "id": "HW4_grade_integral_check",
+      "content": "Привет! Как преподаватель математики, я проверил твоё решение.\n\n**Вердикт: Решение выполнено абсолютно верно.**\n\n**Пошаговый разбор:**\n1. **Разделение дроби:** Ты правильно разделил интеграл на два слагаемых: $\\int \\frac{4\\ln x}{x} dx - \\int \\frac{x}{x} dx$.\n2. **Нахождение первообразных:** Использование формулы $\\int \\frac{\\ln x}{x} dx = \\frac{(\\ln x)^2}{2}$ и $\\int 1 dx = x$ выполнено без ошибок.\n3. **Вычисление:** Подстановка пределов интегрирования ($1$ и $e$) и итоговый результат $3 - e$ верны.\n\nМолодец, отличная работа!",
+      "wall_s": 17.53,
+      "eval_tokens": 180,
+      "tps": 16.6
+    },
+    {
+      "id": "HW5_ocr_cone_and_comb_raw",
+      "content": "Вот результаты OCR из предоставленного изображения:\n\n**1) Размеры с чертежа и формулы справа:**\n\n**Размеры на чертеже:**\n*   $g = 17 \\text{ cm}$\n*   $h = 15 \\text{ cm}$\n*   $R = 8 \\text{ cm}$\n\n**Формулы справа:**\n*   $g^2 = R^2 + h^2$\n*   $S_{\\text{tot}} = \\pi \\cdot R \\cdot (R + g) =$\n*   $= \\pi \\cdot 8 \\cdot 25 =$\n*   $= 200\\pi \\text{ cm}^2$\n\n**2) Комбинаторное уравнение (нижняя часть):**\n\n*   $C_{x+1}^{x-1} = x^2 - 1$\n*   $\\frac{(x+1)!}{(x-1)!} = x^2 - 1$\n*   $x(x+1) = x^2 - 1$",
+      "wall_s": 19.15,
+      "eval_tokens": 234,
+      "tps": 19.9
+    },
+    {
+      "id": "HW6_grade_comb_mistake_ru",
+      "content": "Привет! Давай разберем твои записи.\n\nВ задаче с конусом всё выполнено абсолютно верно: геометрические параметры рассчитаны правильно, и итоговая площадь поверхности $200\\pi \\text{ см}^2$ верна. В нижней задаче на комбинаторику ошибка допущена в строке с упрощением дроби: при сокращении $(x+1)!$ и $(x-1)!$ в числителе должно остаться произведение $(x+1) \\cdot x$, а не просто $x(x+1)$ в контексте сокращения знаменателя.",
+      "wall_s": 16.45,
+      "eval_tokens": 127,
+      "tps": 14.5
+    }
+  ]
+}

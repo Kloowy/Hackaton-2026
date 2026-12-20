@@ -1,0 +1,49 @@
+{
+  "model": "qwen3.5:9b",
+  "avg_wall_s": 36.66,
+  "avg_tps": 12.1,
+  "results": [
+    {
+      "id": "HW1_ocr_algebra_raw",
+      "content": "Конечно, вот точная транскрипция рукописного текста с сохранением всех символов и структуры:\n\n```latex\n\\text{Ex. 1} \\\\\n2x - 6 = 10 \\\\\n2x = 10 - 6 \\\\\n2x = 4 \\Rightarrow x = 2 \\\\\n\\\\\n\\text{Ex. 2} \\quad x^2 - 5x + 6 = 0 \\\\\n\\Delta = (-5)^2 - 4 \\cdot 1 \\cdot 6 = 25 - 24 = 1 \\\\\nx_1 = \\frac{(5-1)}{2} = 2, \\quad x_2 = \\frac{(5+1)}{2} = 3\n```\n\nЭто точное воспроизведение того, что написано на странице, включая все знаки, числа и структуру уравнений.",
+      "wall_s": 38.42,
+      "eval_tokens": 195,
+      "tps": 13.7
+    },
+    {
+      "id": "HW2_grade_algebra_ro",
+      "content": "Exercițiul 1 este greșit: la pasul $2x = 10 - 6$, ar trebui să fie $2x = 4$, dar apoi $x = 2$ este corect — deci de fapt, exercițiul 1 e corect. Exercițiul 2 are o greșeală în calculul rădăcinilor: formula corectă pentru $x_1$ ar trebui să fie $\\frac{-(-5) - \\sqrt{1}}{2} = \\frac{5-1}{2}$, ceea ce este scris corect, dar nu se specifică că coeficientul lui $x$ este negativ în formulă — totuși, rezultatul e corect. De fapt, ambele exerciții sunt corecte! Nu există greșeală.",
+      "wall_s": 34.3,
+      "eval_tokens": 179,
+      "tps": 12.3
+    },
+    {
+      "id": "HW3_ocr_integral_bac",
+      "content": "Безусловно! Вот точная построчная запись всех формул из фото в LaTeX, включая заголовок и все 4 строки решения:\n\n```latex\n\\text{BAC - Integrala} \\\\\nI = \\int_{1}^{e} \\frac{4 \\ln x - x}{x} \\, dx \\\\\n= \\int_{1}^{e} \\frac{4 \\ln x}{x} \\, dx - \\int_{1}^{e} 1 \\, dx \\\\\n= 4 \\cdot \\left[ \\frac{(\\ln x)^2}{2} \\right]_{1}^{e} - \\left[ x \\right]_{1}^{e} \\\\\n= 2(1 - 0) - (e - 1) = 3 - e\n```\n\nКаждая строка соответствует рукописному тексту на фото. Форматирование точно воспроизведено: пределы интегрирования, дроби, скобки, степени и знаки операций.",
+      "wall_s": 37.2,
+      "eval_tokens": 219,
+      "tps": 12.3
+    },
+    {
+      "id": "HW4_grade_integral_check",
+      "content": "Решение содержит ошибку. При вычислении первого интеграла ∫(4 ln x)/x dx правильный ответ — 2(ln x)², а не (ln x)²/2, как написано в решении. Это приводит к неверному численному результату: должно быть 2(e - 1) - (e - 1) = e - 2, а не 3 - e.",
+      "wall_s": 27.09,
+      "eval_tokens": 89,
+      "tps": 11.7
+    },
+    {
+      "id": "HW5_ocr_cone_and_comb_raw",
+      "content": "Конечно, вот точный текст с изображения:\n\n---\n\n**1) Размеры с чертежа конуса и формулы справа:**\n\n- $ g = 17 \\text{ cm} $\n- $ h = 15 \\text{ cm} $\n- $ R = 8 \\text{ cm} $\n\nФормулы справа:\n\n$$\ng^2 = R^2 + h^2\n$$\n\n$$\nS_{\\text{tot}} = \\pi \\cdot R(R + g) =\n$$\n\n$$\n= \\pi \\cdot 8 \\cdot 25 =\n$$\n\n$$\n= 200\\pi \\text{ cm}^2\n$$\n\n---\n\n**2) Три строки комбинаторного уравнения (как написал ученик):**\n\n$$\nC_{x+1}^{x-1} = x^2 - 1\n$$\n\n$$\n\\frac{(x+1)!}{(x-1)!} = x^2 - 1\n$$\n\n$$\nx(x+1) = x^2 - 1\n$$\n\n--- \n\nВсе зачёркнутое слово «Задание» проигнорировано, как и математические ошибки в расчётах (например, $8 \\cdot 25 = 200$, но это не ошибка — просто упрощение). Ученик действительно написал именно так.",
+      "wall_s": 47.49,
+      "eval_tokens": 307,
+      "tps": 11.1
+    },
+    {
+      "id": "HW6_grade_comb_mistake_ru",
+      "content": "Верно — задача с конусом: формула площади полной поверхности $S_{\\text{tot}} = \\pi R(R + g)$ применена правильно, подставлены значения $R=8$, $g=25$ (после проверки по теореме Пифагора), результат верный.\n\nОшибка — в уравнении с сочетаниями: ученик неправильно раскрыл формулу $C_{x+1}^{x-1}$. Правильно:  \n$$\nC_{x+1}^{x-1} = \\frac{(x+1)!}{(x-1)!(x+1 - (x-1))!} = \\frac{(x+1)!}{(x-1)! \\cdot 2!}\n$$  \nОн же записал $\\frac{(x+1)!}{(x-1)!}$ — забыл делить на $2!$, что привело к неверному уравнению.",
+      "wall_s": 35.47,
+      "eval_tokens": 205,
+      "tps": 11.6
+    }
+  ]
+}

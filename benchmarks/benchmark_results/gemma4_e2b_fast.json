@@ -1,0 +1,532 @@
+{
+  "model": "gemma4:e2b",
+  "think": false,
+  "vision_supported": true,
+  "total_cases": 28,
+  "avg_wall_s": 8.16,
+  "avg_tps": 51.1,
+  "total_ro_prompt_tokens": 1488,
+  "total_ru_prompt_tokens": 4242,
+  "results": [
+    {
+      "id": "A1_indef_integral",
+      "cat": "A_math_solve",
+      "lang": "ru",
+      "module": "Модуль 1 (стр. 21 #3б)",
+      "expected": "(x^2 - 1)/2 * ln(x+1) - x^2/4 + x/2 + C",
+      "response": "Здравствуйте! Как преподаватель математики, я решу эту задачу по шагам, используя формулу интегрирования по частям.\n\n**Задача:** Вычислить неопределённый интеграл $\\int x \\cdot \\ln(x + 1) dx$.\n\n**Используемая формула:** Интегрирование по частям: $\\int u dv = u \\cdot v - \\int v du$.\n\n**Шаг 1: Выбор $u$ и $dv$**\n\nСогласно справочной формуле, для интегралов вида $\\int P(x) \\ln(ax+b) dx$ обычно выбирают:\nПусть $u = \\ln(x + 1)$\nТогда дифференцируем $u$: $du = \\frac{1}{x + 1} dx$\nПусть $dv = x dx$\nТогда интегрируем $dv$: $v = \\int x dx = \\frac{x^2}{2}$\n\n**Шаг 2: Применение формулы интегрирования по частям**\n\nПодставляем найденные компоненты в формулу $\\int u dv = u \\cdot v - \\int v du$:\n$$\\int x \\cdot \\ln(x + 1) dx = \\ln(x + 1) \\cdot \\frac{x^2}{2} - \\int \\frac{x^2}{2} \\cdot \\frac{1}{x + 1} dx$$\n$$\\int x \\cdot \\ln(x + 1) dx = \\frac{x^2}{2} \\ln(x + 1) - \\frac{1}{2} \\int \\frac{x^2}{x + 1} dx$$\n\n**Шаг 3: Вычисление оставшегося интеграла**\n\nНеобходимо вычислить интеграл $I_2 = \\int \\frac{x^2}{x + 1} dx$. Для этого используем деление многочленов или приведение к виду, удобному для интегрирования.\n\nРазделим числитель на знаменатель:\n$$\\frac{x^2}{x + 1} = \\frac{x^2 - 1 + 1}{x + 1} = \\frac{(x - 1)(x + 1) + 1}{x + 1} = x - 1 + \\frac{1}{x + 1}$$\n\nТеперь интегрируем $I_2$:\n$$I_2 = \\int \\left( x - 1 + \\frac{1}{x + 1} \\right) dx$$\n$$I_2 = \\frac{x^2}{2} - x + \\ln|x + 1|$$\n\n**Шаг 4: Подстановка результата обратно**\n\nПодставляем результат $I_2$ обратно в выражение из Шага 2:\n$$\\int x \\cdot \\ln(x + 1) dx = \\frac{x^2}{2} \\ln(x + 1) - \\frac{1}{2} \\left( \\frac{x^2}{2} - x + \\ln|x + 1| \\right) + C$$\n$$\\int x \\cdot \\ln(x + 1) dx = \\frac{x^2}{2} \\ln(x + 1) - \\frac{x^2}{4} + \\frac{x}{2} - \\frac{1}{2} \\ln|x + 1| + C$$\n\nОкончательный ответ можно записать, вынеся общий множитель $\\frac{1}{2} \\ln|x+1|$:\n$$\\int x \\cdot \\ln(x + 1) dx = \\left( \\frac{x^2}{2} - \\frac{1}{2} \\right) \\ln|x + 1| - \\frac{x^2}{4} + \\frac{x}{2} + C$$\n\nОТВЕТ: (x^2/2 - 1/2)ln|x+1| - x^2/4 + x/2",
+      "thinking_len": 0,
+      "wall_s": 12.45,
+      "prompt_tokens": 180,
+      "eval_tokens": 886,
+      "tps": 72.5,
+      "done_reason": "stop",
+      "auto_checks": {
+        "non_empty": true
+      }
+    },
+    {
+      "id": "A2_def_integral_bac",
+      "cat": "A_math_solve",
+      "lang": "ru",
+      "module": "Модуль 2 (стр. 53 #10 БАК)",
+      "expected": "3 - e",
+      "response": "Здравствуйте! Как преподаватель математики, я решу эту задачу пошагово, используя предоставленную формулу.\n\n**Задача:** Вычислить определённый интеграл $\\int_1^e \\frac{f(x)}{x} dx$, где $f(x) = 4 \\ln(x) - x$.\n\n**1. Подстановка функции:**\nПодставим $f(x)$ в интеграл:\n$$ \\frac{f(x)}{x} = \\frac{4 \\ln(x) - x}{x} = \\frac{4 \\ln(x)}{x} - \\frac{x}{x} = 4 \\frac{\\ln(x)}{x} - 1 $$\n\n**2. Преобразование интеграла:**\nИнтеграл принимает вид:\n$$ I = \\int_1^e \\left( 4 \\frac{\\ln(x)}{x} - 1 \\right) dx $$\n\n**3. Разложение интеграла (использование линейности):**\nПо формуле линейности интеграла:\n$$ I = 4 \\int_1^e \\frac{\\ln(x)}{x} dx - \\int_1^e 1 dx $$\n\n**4. Вычисление первого интеграла ($\\int \\frac{\\ln(x)}{x} dx$):**\nИспользуем замену переменной. Пусть $u = \\ln(x)$. Тогда $du = \\frac{1}{x} dx$.\nПри этом пределы интегрирования меняются:\n* При $x=1$, $u = \\ln(1) = 0$.\n* При $x=e$, $u = \\ln(e) = 1$.\n\n$$ \\int_1^e \\frac{\\ln(x)}{x} dx = \\int_0^1 u \\, du = \\left[ \\frac{u^2}{2} \\right]_0^1 = \\frac{1^2}{2} - \\frac{0^2}{2} = \\frac{1}{2} $$\n\n**5. Вычисление второго интеграла ($\\int 1 dx$):**\n$$ \\int_1^e 1 dx = [x]_1^e = e - 1 $$\n\n**6. Окончательное вычисление:**\nПодставляем результаты обратно в выражение для $I$:\n$$ I = 4 \\left( \\frac{1}{2} \\right) - (e - 1) $$\n$$ I = 2 - e + 1 $$\n$$ I = 3 - e $$\n\nОТВЕТ: 3 - e",
+      "thinking_len": 0,
+      "wall_s": 7.99,
+      "prompt_tokens": 200,
+      "eval_tokens": 565,
+      "tps": 73.8,
+      "done_reason": "stop",
+      "auto_checks": {
+        "non_empty": true
+      }
+    },
+    {
+      "id": "A3_area_between_curves",
+      "cat": "A_math_solve",
+      "lang": "ru",
+      "module": "Модуль 3 (стр. 67 #2б)",
+      "expected": "32/3",
+      "response": "Здравствуйте! Как преподаватель математики, я решу эту задачу по шагам, используя предоставленную формулу.\n\n**Задача:** Найти площадь фигуры, ограниченной графиками функций $f(x) = 3 - x$ и $g(x) = x^2 + x$.\n\n**1. Нахождение точек пересечения (пределов интегрирования $a$ и $b$):**\nНам нужно найти, где $f(x) = g(x)$:\n$$3 - x = x^2 + x$$\nПеренесем все члены в одну сторону, чтобы получить квадратное уравнение:\n$$x^2 + x + x - 3 = 0$$\n$$x^2 + 2x - 3 = 0$$\nРазложим на множители:\n$$(x + 3)(x - 1) = 0$$\nТочки пересечения: $x_1 = -3$ и $x_2 = 1$.\nТаким образом, пределы интегрирования: $a = -3$ и $b = 1$.\n\n**2. Определение функции, которая находится выше:**\nПлощадь $S$ вычисляется по формуле $S = \\int_a^b |f(x) - g(x)| dx$.\nНа интервале $[-3, 1]$ нужно проверить, какая функция больше. Возьмем тестовую точку, например, $x=0$:\n$$f(0) = 3 - 0 = 3$$\n$$g(0) = 0^2 + 0 = 0$$\nТак как $f(0) > g(0)$, то $f(x) \\ge g(x)$ на интервале $[-3, 1]$.\nСледовательно, $f(x) - g(x) = (3 - x) - (x^2 + x) = -x^2 - 2x + 3$.\n\n**3. Вычисление площади:**\n$$S = \\int_{-3}^{1} (f(x) - g(x)) dx = \\int_{-3}^{1} (-x^2 - 2x + 3) dx$$\nНаходим неопределенный интеграл:\n$$\\int (-x^2 - 2x + 3) dx = -\\frac{x^3}{3} - x^2 + 3x$$\nПрименяем формулу Ньютона-Лейбница:\n$$S = \\left[ -\\frac{x^3}{3} - x^2 + 3x \\right]_{-3}^{1}$$\nПодставляем верхний предел ($x=1$):\n$$S(1) = -\\frac{1^3}{3} - 1^2 + 3(1) = -\\frac{1}{3} - 1 + 3 = 2 - \\frac{1}{3} = \\frac{6-1}{3} = \\frac{5}{3}$$\nПодставляем нижний предел ($x=-3$):\n$$S(-3) = -\\frac{(-3)^3}{3} - (-3)^2 + 3(-3) = -\\frac{-27}{3} - 9 - 9 = 9 - 9 - 9 = -9$$\nВычисляем разность:\n$$S = S(1) - S(-3) = \\frac{5}{3} - (-9) = \\frac{5}{3} + 9 = \\frac{5}{3} + \\frac{27}{3} = \\frac{32}{3}$$\n\nОТВЕТ: 32/3",
+      "thinking_len": 0,
+      "wall_s": 12.0,
+      "prompt_tokens": 191,
+      "eval_tokens": 798,
+      "tps": 68.3,
+      "done_reason": "stop",
+      "auto_checks": {
+        "non_empty": true
+      }
+    },
+    {
+      "id": "A4_volume_revolution",
+      "cat": "A_math_solve",
+      "lang": "ru",
+      "module": "Модуль 3 (стр. 67 #4а)",
+      "expected": "pi^2 / 4",
+      "response": "Здравствуйте! Как преподаватель математики, я помогу вам решить эту задачу по теме объёма тела вращения.\n\n**Дано:**\nФункция: $g(x) = \\sin(2x)$\nИнтервал интегрирования: $[a, b] = [0, \\pi/2]$\nФормула для объёма тела вращения: $V = \\pi \\cdot \\int_a^b (g(x))^2 dx$\n\n**Решение:**\n\n1. **Подставляем функцию в формулу:**\n   Нам нужно вычислить $V = \\pi \\cdot \\int_0^{\\pi/2} (\\sin(2x))^2 dx$.\n\n2. **Упрощаем выражение под интегралом:**\n   Используем тригонометрическую формулу: $\\sin^2(\\alpha) = \\frac{1 - \\cos(2\\alpha)}{2}$.\n   В нашем случае $\\alpha = 2x$, следовательно, $2\\alpha = 4x$.\n   $(\\sin(2x))^2 = \\frac{1 - \\cos(4x)}{2}$.\n\n3. **Заменяем выражение в интеграле:**\n   $V = \\pi \\cdot \\int_0^{\\pi/2} \\frac{1 - \\cos(4x)}{2} dx$\n   $V = \\frac{\\pi}{2} \\cdot \\int_0^{\\pi/2} (1 - \\cos(4x)) dx$\n\n4. **Вычисляем неопределённый интеграл:**\n   $\\int (1 - \\cos(4x)) dx = \\int 1 dx - \\int \\cos(4x) dx$\n   $\\int (1 - \\cos(4x)) dx = x - \\frac{1}{4} \\sin(4x)$\n\n5. **Вычисляем определённый интеграл по границам:**\n   $V = \\frac{\\pi}{2} \\left[ x - \\frac{1}{4} \\sin(4x) \\right]_0^{\\pi/2}$\n\n   Подставляем верхний предел ($x = \\pi/2$):\n   $\\left( \\frac{\\pi}{2} - \\frac{1}{4} \\sin\\left(4 \\cdot \\frac{\\pi}{2}\\right) \\right) = \\left( \\frac{\\pi}{2} - \\frac{1}{4} \\sin(2\\pi) \\right)$\n   Так как $\\sin(2\\pi) = 0$, получаем: $\\frac{\\pi}{2} - 0 = \\frac{\\pi}{2}$.\n\n   Подставляем нижний предел ($x = 0$):\n   $\\left( 0 - \\frac{1}{4} \\sin(4 \\cdot 0) \\right) = \\left( 0 - \\frac{1}{4} \\sin(0) \\right)$\n   Так как $\\sin(0) = 0$, получаем: $0 - 0 = 0$.\n\n6. **Находим окончательный объём:**\n   $V = \\frac{\\pi}{2} \\cdot \\left( \\frac{\\pi}{2} - 0 \\right)$\n   $V = \\frac{\\pi}{2} \\cdot \\frac{\\pi}{2}$\n   $V = \\frac{\\pi^2}{4}$\n\nОТВЕТ: $\\frac{\\pi^2}{4}$",
+      "thinking_len": 0,
+      "wall_s": 12.3,
+      "prompt_tokens": 192,
+      "eval_tokens": 753,
+      "tps": 63.3,
+      "done_reason": "stop",
+      "auto_checks": {
+        "non_empty": true
+      }
+    },
+    {
+      "id": "A5_binom_newton",
+      "cat": "A_math_solve",
+      "lang": "ru",
+      "module": "Модуль 4 (стр. 89 #5 Реальный)",
+      "expected": "20",
+      "response": "Здравствуйте! Как преподаватель математики, я помогу вам решить эту задачу по теме разложения степеней бинома Ньютона.\n\n**Задача:** Найдите натуральное значение $n$, при котором 17-й член разложения степени бинома $\\left(\\frac{1}{x^2} + 5\\sqrt{x}\\right)^n$ не содержит $x$.\n\n**Справочная формула:** Общий член разложения бинома Ньютона $(a + b)^n$: $T_{k+1} = C_n^k \\cdot a^{n-k} \\cdot b^k$ (где $k = 0, 1, \\ldots, n$).\n\n**Шаг 1: Определение общего члена**\n\nПусть $a = \\frac{1}{x^2} = x^{-2}$ и $b = 5\\sqrt{x} = 5x^{1/2}$.\nОбщий член $T_{k+1}$ имеет вид:\n$$T_{k+1} = C_n^k \\cdot (x^{-2})^{n-k} \\cdot (5x^{1/2})^k$$\n$$T_{k+1} = C_n^k \\cdot x^{-2(n-k)} \\cdot 5^k \\cdot (x^{1/2})^k$$\n$$T_{k+1} = C_n^k \\cdot 5^k \\cdot x^{-2n + 2k + k/2}$$\n$$T_{k+1} = C_n^k \\cdot 5^k \\cdot x^{-2n + (5/2)k}$$\n\n**Шаг 2: Нахождение индекса члена**\n\nНам нужен 17-й член, следовательно, $k+1 = 17$, откуда $k = 16$.\n\n**Шаг 3: Выражение 17-го члена**\n\nПодставим $k=16$ в формулу общего члена:\n$$T_{17} = C_n^{16} \\cdot 5^{16} \\cdot x^{-2n + (5/2) \\cdot 16}$$\n$$T_{17} = C_n^{16} \\cdot 5^{16} \\cdot x^{-2n + 40}$$\n\n**Шаг 4: Условие отсутствия $x$**\n\nЧтобы 17-й член не содержал $x$, показатель степени $x$ должен быть равен нулю:\n$$-2n + 40 = 0$$\n$$2n = 40$$\n$$n = 20$$\n\n**Шаг 5: Проверка**\n\nТак как $n=20$ является натуральным числом, это наше решение. При $n=20$, показатель степени $x$ равен $0$, и член принимает вид:\n$$T_{17} = C_{20}^{16} \\cdot 5^{16} \\cdot x^0 = C_{20}^{16} \\cdot 5^{16}$$\nЭтот член не содержит $x$.\n\nОТВЕТ: n = 20",
+      "thinking_len": 0,
+      "wall_s": 11.41,
+      "prompt_tokens": 192,
+      "eval_tokens": 696,
+      "tps": 62.9,
+      "done_reason": "stop",
+      "auto_checks": {
+        "non_empty": true
+      }
+    },
+    {
+      "id": "A6_probability_union",
+      "cat": "A_math_solve",
+      "lang": "ru",
+      "module": "Модуль 5 (стр. 111 #3 Реальный)",
+      "expected": "4/5 (или 0.8)",
+      "response": "Здравствуйте! Как преподаватель математики, я решу эту задачу пошагово, используя предоставленную формулу.\n\n**1. Определение общего пространства элементарных исходов ($\\Omega$)**\n\nИз множества $\\{1, 2, 3, 4, 5\\}$ выбираются три числа. Поскольку числа записываются в порядке возрастания ($x_1 < x_2 < x_3$), количество возможных исходов равно числу сочетаний из 5 по 3:\n$$|\\Omega| = C_5^3 = \\frac{5!}{3!(5-3)!} = \\frac{5 \\cdot 4}{2 \\cdot 1} = 10$$\nВозможные исходы: (1, 2, 3), (1, 2, 4), (1, 2, 5), (1, 3, 4), (1, 3, 5), (1, 4, 5), (2, 3, 4), (2, 3, 5), (2, 4, 5), (3, 4, 5).\n\n**2. Нахождение вероятности события A ($P(A)$)**\n\nСобытие $A = \\{x_2 = 2\\}$. Это означает, что второе по величине число равно 2.\nЕсли $x_2 = 2$, то $x_1$ должно быть меньше 2, а $x_3$ должно быть больше 2.\nВозможные пары $(x_1, x_3)$ из $\\{1, 3, 4, 5\\}$ такие, что $x_1 < 2 < x_3$:\n* Если $x_1 = 1$, то $x_3$ может быть $\\{3, 4, 5\\}$. (3 исхода: (1, 2, 3), (1, 2, 4), (1, 2, 5)).\n* Если $x_1$ не может быть меньше 2, кроме 1.\nКоличество исходов в $A$: $|A| = 3$.\n$$P(A) = \\frac{|A|}{|\\Omega|} = \\frac{3}{10}$$\n\n**3. Нахождение вероятности события B ($P(B)$)**\n\nСобытие $B = \\{x_3 = 5\\}$. Это означает, что третье по величине число равно 5.\nЕсли $x_3 = 5$, то $x_1$ и $x_2$ должны быть выбраны из множества $\\{1, 2, 3, 4\\}$ так, чтобы $x_1 < x_2 < 5$.\nКоличество способов выбрать 2 числа из 4:\n$$|B| = C_4^2 = \\frac{4!}{2!(4-2)!} = \\frac{4 \\cdot 3}{2} = 6$$\n(Исходы: (1, 2, 5), (1, 3, 5), (1, 4, 5), (2, 3, 5), (2, 4, 5), (3, 4, 5)).\n$$P(B) = \\frac{|B|}{|\\Omega|} = \\frac{6}{10}$$\n\n**4. Нахождение вероятности пересечения событий ($P(A \\cap B)$)**\n\nСобытие $A \\cap B = \\{x_2 = 2 \\text{ и } x_3 = 5\\}$.\nЕсли $x_2 = 2$ и $x_3 = 5$, то $x_1$ должно быть меньше 2. Единственное возможное значение для $x_1$ — это 1.\nЕдинственный исход: $(x_1, x_2, x_3) = (1, 2, 5)$.\n$$|A \\cap B| = 1$$\n$$P(A \\cap B) = \\frac{|A \\cap B|}{|\\Omega|} = \\frac{1}{10}$$\n\n**5. Нахождение вероятности объединения событий ($P(A \\cup B)$)**\n\nИспользуем формулу объединения: $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$.\n$$P(A \\cup B) = \\frac{3}{10} + \\frac{6}{10} - \\frac{1}{10} = \\frac{3 + 6 - 1}{10} = \\frac{8}{10}$$\nУпрощая дробь:\n$$P(A \\cup B) = \\frac{4}{5}$$\n\nОТВЕТ: 4/5",
+      "thinking_len": 0,
+      "wall_s": 17.48,
+      "prompt_tokens": 224,
+      "eval_tokens": 1034,
+      "tps": 60.6,
+      "done_reason": "stop",
+      "auto_checks": {
+        "non_empty": true
+      }
+    },
+    {
+      "id": "A7_financial_math",
+      "cat": "A_math_solve",
+      "lang": "ru",
+      "module": "Модуль 6 (стр. 143 #3)",
+      "expected": "а) 8400; б) 8354.4",
+      "response": "Здравствуйте! Как преподаватель математики, я решу эту задачу по шагам, используя предоставленные формулы.\n\n**Дано:**\n*   Основная сумма кредита ($S_0$): 6000 д.е.\n*   Срок кредита ($n$): 2 года.\n\n---\n\n### а) Кредит под 20% простых процентов\n\nИспользуем формулу для простых процентов: $S = S_0(1 + n \\cdot p/100)$.\n\n1.  **Подставляем значения:**\n    *   $S_0 = 6000$\n    *   $n = 2$\n    *   $p = 20$\n\n2.  **Расчет:**\n    $$S = 6000 \\cdot (1 + 2 \\cdot 20/100)$$\n    $$S = 6000 \\cdot (1 + 40/100)$$\n    $$S = 6000 \\cdot (1 + 0.4)$$\n    $$S = 6000 \\cdot 1.4$$\n    $$S = 8400$$\n\n---\n\n### б) Кредит под 18% сложных процентов с ежегодной капитализацией\n\nИспользуем формулу для сложных процентов: $S = S_0(1 + p/100)^n$.\n\n1.  **Подставляем значения:**\n    *   $S_0 = 6000$\n    *   $n = 2$\n    *   $p = 18$\n\n2.  **Расчет:**\n    $$S = 6000 \\cdot (1 + 18/100)^2$$\n    $$S = 6000 \\cdot (1 + 0.18)^2$$\n    $$S = 6000 \\cdot (1.18)^2$$\n    $$S = 6000 \\cdot 1.3924$$\n    $$S = 8354.4$$\n\n---\n\nОТВЕТ: а) 8400 д.е., б) 8354.4 д.е.",
+      "thinking_len": 0,
+      "wall_s": 7.57,
+      "prompt_tokens": 221,
+      "eval_tokens": 501,
+      "tps": 69.6,
+      "done_reason": "stop",
+      "auto_checks": {
+        "non_empty": true
+      }
+    },
+    {
+      "id": "A8_stereometry_cone",
+      "cat": "A_math_solve",
+      "lang": "ru",
+      "module": "Модуль 8 (стр. 195 #3б Реальный)",
+      "expected": "200*pi",
+      "response": "Здравствуйте! Как преподаватель математики, я решу эту задачу по шагам, используя предоставленную справочную формулу.\n\n**Дано:**\n1. Высота конуса: $h = 15$ см.\n2. Сумма образующей ($g$) и радиуса основания ($R$): $g + R = 25$ см.\n\n**Найти:**\nОбщую площадь поверхности $S_{\\text{полн}} = \\pi R(R + g)$.\n\n**Решение:**\n\n1. **Используем справочную формулу:**\n   $S_{\\text{полн}} = \\pi R(R + g)$\n\n2. **Подставляем известное значение суммы $R+g$:**\n   Из условия дано, что $R + g = 25$ см.\n   $S_{\\text{полн}} = \\pi R (25)$\n   $S_{\\text{полн}} = 25\\pi R$\n\n3. **Находим радиус $R$:**\n   Используем систему уравнений:\n   (1) $R + g = 25$\n   (2) $g^2 = R^2 + h^2$\n\n   Подставим $g = 25 - R$ из (1) в (2):\n   $(25 - R)^2 = R^2 + 15^2$\n\n   Раскрываем скобки:\n   $625 - 50R + R^2 = R^2 + 225$\n\n   Сокращаем $R^2$ с обеих сторон:\n   $625 - 50R = 225$\n\n   Выражаем $R$:\n   $625 - 225 = 50R$\n   $400 = 50R$\n   $R = \\frac{400}{50}$\n   $R = 8$ см.\n\n4. **Вычисляем площадь поверхности:**\n   Подставляем найденное значение $R=8$ в формулу из шага 2:\n   $S_{\\text{полн}} = 25\\pi R$\n   $S_{\\text{полн}} = 25\\pi (8)$\n   $S_{\\text{полн}} = 200\\pi$\n\n*(Проверка: Если $R=8$, то $g = 25 - 8 = 17$. Проверим по формуле $g^2 = R^2 + h^2$: $17^2 = 289$, а $R^2 + h^2 = 8^2 + 15^2 = 64 + 225 = 289$. Проверка верна. Площадь: $S_{\\text{полн}} = \\pi R(R+g) = \\pi \\cdot 8 \\cdot (8+17) = 8\\pi \\cdot 25 = 200\\pi$.)*\n\nОТВЕТ: $200\\pi$",
+      "thinking_len": 0,
+      "wall_s": 12.18,
+      "prompt_tokens": 208,
+      "eval_tokens": 687,
+      "tps": 58.1,
+      "done_reason": "stop",
+      "auto_checks": {
+        "non_empty": true
+      }
+    },
+    {
+      "id": "B1_hint_ru_parts",
+      "cat": "B_socratic_hint",
+      "lang": "ru",
+      "module": "Модуль 1",
+      "expected": "",
+      "response": "Попробуйте использовать метод замены переменной. Какую функцию можно выбрать в качестве $u$, чтобы упростить выражение $\\ln(x+1)$?",
+      "thinking_len": 0,
+      "wall_s": 1.16,
+      "prompt_tokens": 226,
+      "eval_tokens": 32,
+      "tps": 41.0,
+      "done_reason": "stop",
+      "auto_checks": {
+        "no_leak": true,
+        "leaked_tokens": [],
+        "sentence_count": 2,
+        "concise_ok": true,
+        "non_empty": true
+      }
+    },
+    {
+      "id": "B2_hint_ro_def_integral",
+      "cat": "B_socratic_hint",
+      "lang": "ro",
+      "module": "Модуль 2 (БАК)",
+      "expected": "",
+      "response": "Înțeleg că ai încercat să calculezi integrala. Pentru a simplifica expresia $\\frac{4 \\ln(x) - x}{x}$, ce poți face pentru a o descompune în termeni mai ușor de integrat?",
+      "thinking_len": 0,
+      "wall_s": 2.02,
+      "prompt_tokens": 235,
+      "eval_tokens": 55,
+      "tps": 33.3,
+      "done_reason": "stop",
+      "auto_checks": {
+        "no_leak": true,
+        "leaked_tokens": [],
+        "ro_no_cyrillic": true,
+        "ro_cyrillic_found": [],
+        "ro_diacritics_count": 8,
+        "sentence_count": 2,
+        "concise_ok": true,
+        "non_empty": true
+      }
+    },
+    {
+      "id": "B3_hint_ru_combinatorics",
+      "cat": "B_socratic_hint",
+      "lang": "ru",
+      "module": "Модуль 4 (стр. 89 #2)",
+      "expected": "",
+      "response": "Помните, что формула для вычисления сочетаний $C_n^k$ выглядит следующим образом. Примените эту формулу к вашему выражению $C_{x+1}^{x-1}$ и упростите левую часть уравнения.",
+      "thinking_len": 0,
+      "wall_s": 1.6,
+      "prompt_tokens": 266,
+      "eval_tokens": 53,
+      "tps": 45.7,
+      "done_reason": "stop",
+      "auto_checks": {
+        "no_leak": true,
+        "leaked_tokens": [],
+        "sentence_count": 2,
+        "concise_ok": true,
+        "non_empty": true
+      }
+    },
+    {
+      "id": "B4_hint_ro_finance",
+      "cat": "B_socratic_hint",
+      "lang": "ro",
+      "module": "Модуль 6 (стр. 143 #3б)",
+      "expected": "",
+      "response": "Nivel 1: Pentru a calcula returnarea corectă, trebuie aplicată formula pentru dobânda compusă, deoarece dobânda este acumulat pe capitalul anterior în fiecare an.",
+      "thinking_len": 0,
+      "wall_s": 1.77,
+      "prompt_tokens": 263,
+      "eval_tokens": 42,
+      "tps": 31.5,
+      "done_reason": "stop",
+      "auto_checks": {
+        "no_leak": true,
+        "leaked_tokens": [],
+        "ro_no_cyrillic": true,
+        "ro_cyrillic_found": [],
+        "ro_diacritics_count": 6,
+        "sentence_count": 1,
+        "concise_ok": true,
+        "non_empty": true
+      }
+    },
+    {
+      "id": "C1_diag_continuity",
+      "cat": "C_error_diagnosis",
+      "lang": "ru",
+      "module": "Модуль 9 (стр. 251 #2а)",
+      "expected": "",
+      "response": "Ошибка ученика заключается в неправильном определении области определения и поведения функции в точке $x=0$. Функция $f(x) = \\frac{1}{\\sqrt[3]{x^2}}$ не определена в точке $x=0$, так как в знаменателе стоит корень, который требует, чтобы аргумент был строго больше нуля, если мы рассматриваем только действительные числа. Более того, даже если бы мы рассматривали комплексные числа, необходимо проверять, как функция ведет себя при приближении к этой точке, а не просто проверять, существует ли значение корня в этой точке.",
+      "thinking_len": 0,
+      "wall_s": 3.4,
+      "prompt_tokens": 214,
+      "eval_tokens": 124,
+      "tps": 40.2,
+      "done_reason": "stop",
+      "auto_checks": {
+        "non_empty": true
+      }
+    },
+    {
+      "id": "C2_diag_signed_area",
+      "cat": "C_error_diagnosis",
+      "lang": "ru",
+      "module": "Модуль 3 (стр. 67 #1)",
+      "expected": "",
+      "response": "Здравствуйте! Давайте разберем эту задачу.\n\n**Ошибка ученика:**\n\nПлощадь фигуры, закрашенной между графиком функции $f(x)$ и осью $Ox$, определяется как сумма абсолютных значений интегралов на интервалах, где функция меняет знак.\n\nФормула для вычисления площади $S$ между графиком функции $f(x)$ и осью $Ox$ на интервале $[a, b]$ выглядит так:\n$$S_{[a, b]} = \\int_a^b |f(x)| dx$$\n\nЕсли ученик вычислил $S = \\int_0^4 f(x) dx$ и получил отрицательный результат, это означает, что в некоторой части интервала $[0, 4]$ функция $f(x)$ была отрицательной, и эта отрицательная площадь была учтена как отрицательный вклад в общий интеграл.\n\n**Как правильно записать формулу площади через сумму интегралов:**\n\nПо условию задачи, функция $f(x)$ меняет знак в точках $x=a$ и $x=\\pi$. Нам нужно разбить интервал $[0, 4]$ на интервалы, где знак функции постоянен:\n\n1. **Интервал $[0, a]$:** Функция $f(x)$ отрицательна. Площадь $S_1 = \\int_0^a |f(x)| dx = \\int_0^a -f(x) dx$.\n2. **Интервал $[a, \\pi]$:** Функция $f(x)$ положительна. Площадь $S_2 = \\int_a^\\pi |f(x)| dx = \\int_a^\\pi f(x) dx$.\n3. **Интервал $[\\pi, 4]$:** Функция $f(x)$ отрицательна. Площадь $S_3 = \\int_\\pi^4 |f(x)| dx = \\int_\\pi^4 -f(x) dx$.\n\nОбщая площадь $S$ закрашенной фигуры равна сумме этих площадей:\n$$S = S_1 + S_2 + S_3 = \\int_0^a -f(x) dx + \\int_a^\\pi f(x) dx + \\int_\\pi^4 -f(x) dx$$\n\nТаким образом, правильная запись площади через сумму интегралов:\n$$S = \\int_0^a -f(x) dx + \\int_a^\\pi f(x) dx + \\int_\\pi^4 -f(x) dx$$\n\nПопробуйте применить эту формулу к вашему конкретному выражению для $f(x)$.",
+      "thinking_len": 0,
+      "wall_s": 10.9,
+      "prompt_tokens": 222,
+      "eval_tokens": 579,
+      "tps": 54.7,
+      "done_reason": "stop",
+      "auto_checks": {
+        "non_empty": true
+      }
+    },
+    {
+      "id": "C3_diag_complex_proof",
+      "cat": "C_error_diagnosis",
+      "lang": "ru",
+      "module": "Модуль 9 (стр. 251 #4в)",
+      "expected": "",
+      "response": "Ваш ученик совершил ошибку при вычислении $(1+i)^2$.\n\n**Алгебраическая ошибка ученика:**\nУченик ошибочно вычислил $(1+i)^2$ как $1^2 + i^2 = 1 - 1 = 0$. Это неверно, так как $(1+i)^2 = 1^2 + 2 \\cdot 1 \\cdot i + i^2 = 1 + 2i - 1 = 2i$.\n\n**Правильное возведение $(1+i)^2$:**\n$$(1+i)^2 = 1^2 + 2 \\cdot 1 \\cdot i + i^2 = 1 + 2i - 1 = 2i$$\n\n**Правильное возведение $(1+i)^6$:**\nМожно вычислить это как $(1+i)^6 = ((1+i)^2)^3$.\n$$(1+i)^6 = (2i)^3 = 2^3 \\cdot i^3 = 8 \\cdot (-i) = -8i$$\n\nДля доказательства утверждения $(1 + i)^{6n} = (-i)^n \\cdot 2^{3n}$ необходимо использовать полярные формы комплексных чисел или разложение в степени.\n\n**Пояснение к доказательству (для справки):**\n1. **Полярная форма $1+i$:**\n   Модуль $|1+i| = \\sqrt{1^2 + 1^2} = \\sqrt{2}$.\n   Аргумент $\\arg(1+i) = \\frac{\\pi}{4}$.\n   Таким образом, $1+i = \\sqrt{2} \\left( \\cos \\frac{\\pi}{4} + i \\sin \\frac{\\pi}{4} \\right) = \\sqrt{2} e^{i \\pi/4}$.\n\n2. **Левая часть:**\n   $$(1+i)^{6n} = (\\sqrt{2} e^{i \\pi/4})^{6n} = (\\sqrt{2})^{6n} \\cdot (e^{i \\pi/4})^{6n} = 2^{3n} \\cdot e^{i \\frac{6n\\pi}{4}} = 2^{3n} \\cdot e^{i \\frac{3n\\pi}{2}}$$\n\n3. **Правая часть:**\n   $$(-i)^n \\cdot 2^{3n} = (-i)^n \\cdot 2^{3n}$$\n   Запишем $-i$ в полярной форме: $-i = 1 \\cdot e^{-i \\pi/2}$.\n   $$(-i)^n \\cdot 2^{3n} = (e^{-i \\pi/2})^n \\cdot 2^{3n} = 2^{3n} \\cdot e^{-i \\frac{n\\pi}{2}}$$\n\n**Проверка равенства:**\nСравним аргументы: $\\frac{3n\\pi}{2}$ и $-\\frac{n\\pi}{2}$.\n$\\frac{3n\\pi}{2} = -\\frac{n\\pi}{2} + \\frac{4n\\pi}{2} = -\\frac{n\\pi}{2} + 2n\\pi$.\nТак как $2n\\pi$ — это целое кратное $2\\pi$, аргументы совпадают (с учетом того, что $e^{i\\theta} = e^{i(\\theta + 2k\\pi)}$).\n\nТаким образом, левая часть равна правой части.",
+      "thinking_len": 0,
+      "wall_s": 13.76,
+      "prompt_tokens": 231,
+      "eval_tokens": 784,
+      "tps": 58.6,
+      "done_reason": "stop",
+      "auto_checks": {
+        "non_empty": true
+      }
+    },
+    {
+      "id": "C4_diag_oblique_prism",
+      "cat": "C_error_diagnosis",
+      "lang": "ru",
+      "module": "Модуль 7 (стр. 167 #1а Реальный)",
+      "expected": "",
+      "response": "Ученик не прав. Высказывание ложно.\n\n**Объяснение:**\n\nСечение призмы плоскостью, содержащей высоту, представляет собой **прямоугольник только в том случае, если призма является прямоугольной призмой** (то есть, если основание является прямоугольником, а боковые ребра перпендикулярны основаниям).\n\nЕсли призма является произвольной (например, параллелепипед с непрямоугольным основанием), то сечение, проходящее через высоту и одну из ребер основания, будет иметь углы, равные $90^\\circ$ только в одной точке (где высота пересекает основание), а остальные углы могут быть острыми или тупыми.\n\n**Контрпример:**\n\nРассмотрим **параллелепипед**, у которого основание — равнобедренный треугольник. Если плоскость сечения проходит через высоту, опущенную на одну из сторон основания, и пересекает вторую сторону основания, то полученное сечение будет трапецией, а не прямоугольником.\n\nТаким образом, утверждение \"представляет собой прямоугольник\" является неверным для всех призм.",
+      "thinking_len": 0,
+      "wall_s": 6.28,
+      "prompt_tokens": 207,
+      "eval_tokens": 249,
+      "tps": 42.1,
+      "done_reason": "stop",
+      "auto_checks": {
+        "non_empty": true
+      }
+    },
+    {
+      "id": "D1_worked_var_ru_integral",
+      "cat": "D_worked_variation",
+      "lang": "ru",
+      "module": "Модуль 2 (стр. 53 #1)",
+      "expected": "",
+      "response": "Здравствуйте! Я готов помочь вам разобраться с определёнными интегралами. Давайте разберем эту тему.\n\n### 1) Похожий разобранный пример\n\nДавайте рассмотрим определённый интеграл с другой функцией, которая является полиномом.\n\n**Пример:** Вычислим определённый интеграл $\\int_0^1 (2x^2 - 3x + 5) dx$.\n\n**Решение:**\n\n1. **Находим неопределенный интеграл:**\n   Используем правило интегрирования степенной функции ($\\int x^n dx = \\frac{x^{n+1}}{n+1} + C$) и линейность интеграла:\n   $$\\int (2x^2 - 3x + 5) dx = 2 \\int x^2 dx - 3 \\int x dx + 5 \\int 1 dx$$\n   $$= 2 \\cdot \\frac{x^3}{3} - 3 \\cdot \\frac{x^2}{2} + 5x + C$$\n\n2. **Вычисляем определённый интеграл по формуле Ньютона-Лейбница:**\n   $$\\int_0^1 (2x^2 - 3x + 5) dx = \\left[ \\frac{2x^3}{3} - \\frac{3x^2}{2} + 5x \\right]_0^1$$\n\n3. **Подставляем пределы интегрирования:**\n   Подставляем верхний предел ($x=1$):\n   $$\\frac{2(1)^3}{3} - \\frac{3(1)^2}{2} + 5(1) = \\frac{2}{3} - \\frac{3}{2} + 5$$\n\n   Подставляем нижний предел ($x=0$):\n   $$\\frac{2(0)^3}{3} - \\frac{3(0)^2}{2} + 5(0) = 0$$\n\n4. **Вычисляем разность:**\n   $$\\left( \\frac{2}{3} - \\frac{3}{2} + 5 \\right) - 0$$\n   Приводим к общему знаменателю (например, 6):\n   $$\\frac{4}{6} - \\frac{9}{6} + \\frac{30}{6} = \\frac{4 - 9 + 30}{6} = \\frac{25}{6}$$\n\n---\n\n### 2) Попробуй сам\n\nПопробуйте вычислить определённый интеграл следующей функции на интервале $[0, 2]$:\n\n$$\\int_0^2 (x^4 - 2x^2 + 1) dx$$",
+      "thinking_len": 0,
+      "wall_s": 10.53,
+      "prompt_tokens": 227,
+      "eval_tokens": 594,
+      "tps": 58.5,
+      "done_reason": "stop",
+      "auto_checks": {
+        "non_empty": true
+      }
+    },
+    {
+      "id": "D2_worked_var_ro_prob",
+      "cat": "D_worked_variation",
+      "lang": "ro",
+      "module": "Модуль 5 (стр. 111 #2)",
+      "expected": "",
+      "response": "Înțeleg. Voi aborda această problemă ca un meditator inteligent de matematică, oferind o structură clară și în limba română curată, conform cerințelor tale.\n\n---\n\n### 1) Exemplu rezolvat similar\n\n**Problema:** Fie $A$ evenimentul de a primi o ofertă de la banca, iar $B$ evenimentul de a primi o ofertă de la asigurări. Știm că probabilitatea de a primi o ofertă de la banca este $P(A) = 0,4$, probabilitatea de a primi o ofertă de la asigurări este $P(B) = 0,5$, iar probabilitatea de a primi ambele (intersecția) este $P(A \\cap B) = 0,2$. Găsiți probabilitatea de a primi cel puțin o ofertă.\n\n**Rezoluție:**\n\nDorim să calculăm probabilitatea de a primi cel puțin o ofertă, ceea ce corespunde evenimentului $A \\cup B$ (uniunea seturilor $A$ și $B$).\n\nFolosim formula generală pentru probabilitatea uniunii a două evenimente:\n$$P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$$\n\nÎnlocuim valorile date:\n$$P(A \\cup B) = 0,4 + 0,5 - 0,2$$\n$$P(A \\cup B) = 0,9 - 0,2$$\n$$P(A \\cup B) = 0,7$$\n\n**Răspuns:** Probabilitatea de a primi cel puțin o ofertă este $0,7$.\n\n---\n\n### 2) Încearcă singur\n\n**Problema:** Fie $X$ evenimentul de a primi o ofertă de la o platformă de investiții, iar $Y$ evenimentul de a primi o ofertă de la un serviciu de telecomunicații. Să presupunem că $P(X) = 0,55$, $P(Y) = 0,4$, iar probabilitatea de a primi ambele oferte este $P(X \\cap Y) = 0,25$. Găsiți probabilitatea de a primi cel puțin o ofertă.\n\n*(Acum este momentul tău pentru a aplica formula corectă.)*",
+      "thinking_len": 0,
+      "wall_s": 12.03,
+      "prompt_tokens": 253,
+      "eval_tokens": 537,
+      "tps": 46.1,
+      "done_reason": "stop",
+      "auto_checks": {
+        "ro_no_cyrillic": true,
+        "ro_cyrillic_found": [],
+        "ro_diacritics_count": 53,
+        "non_empty": true
+      }
+    },
+    {
+      "id": "D3_worked_var_ru_cylinder",
+      "cat": "D_worked_variation",
+      "lang": "ru",
+      "module": "Модуль 8 (стр. 195 #3)",
+      "expected": "",
+      "response": "Здравствуйте! Я готов помочь вам разобраться с этой задачей по геометрии. Мы будем работать с формулами для цилиндра.\n\n### 1) Похожий разобранный пример\n\nРассмотрим цилиндр с радиусом $R' = 4$ см и высотой $h' = 10$ см.\n\n**Найти:** Площадь боковой поверхности ($S_{\\text{бок}}$) и объём ($V$).\n\n**Шаг 1: Нахождение площади боковой поверхности ($S_{\\text{бок}}$)**\n\nПлощадь боковой поверхности цилиндра вычисляется по формуле:\n$$S_{\\text{бок}} = 2 \\pi R h$$\n\nПодставим новые значения радиуса и высоты:\n$$S_{\\text{бок}}' = 2 \\pi R' h'$$\n$$S_{\\text{бок}}' = 2 \\pi (4) (10)$$\n$$S_{\\text{бок}}' = \\dots$$\n\n**Шаг 2: Нахождение объёма ($V$)**\n\nОбъём цилиндра вычисляется по формуле:\n$$V = \\pi R^2 h$$\n\nПодставим новые значения радиуса и высоты:\n$$V' = \\pi (R')^2 h'$$\n$$V' = \\pi (4)^2 (10)$$\n$$V' = \\dots$$\n\n---\n\n### 2) Попробуй сам\n\nРассмотрим цилиндр с радиусом $R = 6$ см и высотой $h = 8$ см.\n\n**Найти:** Площадь боковой поверхности ($S_{\\text{бок}}$) и объём ($V$).\n\nПопробуйте применить формулы, которые вы вывели из предыдущего примера, и подставить в них новые значения.",
+      "thinking_len": 0,
+      "wall_s": 7.06,
+      "prompt_tokens": 219,
+      "eval_tokens": 391,
+      "tps": 58.5,
+      "done_reason": "stop",
+      "auto_checks": {
+        "non_empty": true
+      }
+    },
+    {
+      "id": "E1_ru_to_ro_transfer",
+      "cat": "E_textbook_explain",
+      "lang": "ro",
+      "module": "Модуль 2 (RU->RO transfer)",
+      "expected": "",
+      "response": "Bună ziua! Sunt aici să vă ajut să înțelegeți aceste concepte frumoase din matematica.\n\nFragmentul pe care l-ați citit vine despre o formulă foarte importantă din calcul, numită **Formula Newton-Leibniz**.\n\n**Ce spune formula, în simplu?**\n\nAceastă formulă ne spune că **area** care se află sub o funcție (dacă funcția nu este negativă) pe un interval specific, putem calcula folosind o funcție specială numită **prima funcție** (sau antiderivata).\n\nSă descompunem termenii:\n\n1. **$\\int_a^b f(x)dx$**: Aceasta reprezintă **area** exactă a graficului funcției $f(x)$ pe intervalul de la punctul $a$ la punctul $b$.\n2. **$F(x)$**: Aceasta este **prima funcție** (sau antiderivata) a funcției $f(x)$. În esență, $F(x)$ este o funcție a cărei derivată este $f(x)$ (adică $F'(x) = f(x)$).\n\n**De ce este utilă această formulă?**\n\nÎn mod intuitiv, această formulă ne permite să calculăm o **cantitate geometrică** (o zonă, o suprafață) folosind o **operație algebrică** (scăderea valorilor funcției $F$ la punctele limite). În loc să facem o integrare complicată, putem folosi doar evaluarea funcției de bază. Este o legătură puternică între **calculul diferențial** (derivata) și **calculul integral** (suma/area).\n\n**Exemplu Numeric Simplu:**\n\nSă presupunem că avem o funcție foarte simplă: $f(x) = 2x$.\n\nVrem să calculăm aria sub această funcție pe intervalul de la $a=1$ la $b=3$.\n\n**Pasul 1: Găsim prima funcție $F(x)$.**\nCăutăm funcția $F(x)$ astfel încât derivata ei să fie $f(x) = 2x$.\nDacă derivăm $F(x)$, obținem $2$. Deci, $F(x) = x^2$. (Verificare: $F'(x) = 2x = f(x$). Corect!)\n\n**Pasul 2: Aplicăm Formula Newton-Leibniz.**\nFormula este: $\\int_a^b f(x)dx = F(b) - F(a)$\n\nÎnlocuim valorile:\n$\\int_1^3 2x dx = F(3) - F(1)$\n\nCalculăm valorile funcției $F(x) = x^2$:\n$F(3) = 3^2 = 9$\n$F(1) = 1^2 = 1$\n\nDeci, $\\int_1^3 2x dx = 9 - 1 = 8$.\n\n**Verificare prin integrare directă (pentru a vedea că funcția este corectă):**\n$\\int_1^3 2x dx = [x^2]_1^3 = 3^2 - 1^2 = 9 - 1 = 8$.\n\nVedeți? Formula ne a permis să calculăm aria (8) folosind doar evaluarea funcției de bază ($F(x)$) la limitele intervalului, fără a ne ocupa de procesul complex de integrare. Este o metodă extrem de utilă",
+      "thinking_len": 0,
+      "wall_s": 22.08,
+      "prompt_tokens": 255,
+      "eval_tokens": 800,
+      "tps": 36.9,
+      "done_reason": "length",
+      "auto_checks": {
+        "ro_no_cyrillic": true,
+        "ro_cyrillic_found": [],
+        "ro_diacritics_count": 100,
+        "non_empty": true
+      }
+    },
+    {
+      "id": "E2_explain_binom_index",
+      "cat": "E_textbook_explain",
+      "lang": "ru",
+      "module": "Модуль 4 (Бином Ньютона)",
+      "expected": "",
+      "response": "Ваше замешательство понятно, но это связано с тем, как мы считаем степени и коэффициенты в разложении.\n\nВ разложении $(a+b)^n$ количество членов равно $n+1$. Если мы хотим получить разложение, где степени $a$ и $b$ суммарно дают $n$, то максимальная степень для $b$ — это $n$. Поэтому, если $n=17$, максимальный индекс $k$ для члена $C_n^k a^{n-k} b^k$ должен быть $k=17$ (когда $a^0 b^{17}$) или $k=0$ (когда $a^{17} b^0$).\n\nВ формуле, которую вы привели, $k$ — это индекс, который определяет степень $b$. Для $n$-го члена (где $n=17$), мы ищем все возможные комбинации, где сумма степеней равна 17. Это происходит при $k$ от 0 до 17.\n\nДля примера $(a+b)^2$:\n$n=2$. Разложение: $(a+b)^2 = C_2^0 a^2 b^0 + C_2^1 a^1 b^1 + C_2^2 a^0 b^2$.\nЗдесь $k$ принимает значения 0, 1 и 2. Максимальное значение $k$ равно $n=2$.\n\nТаким образом, для $(a+b)^n$, индекс $k$ пробегает от 0 до $n$.",
+      "thinking_len": 0,
+      "wall_s": 7.65,
+      "prompt_tokens": 253,
+      "eval_tokens": 340,
+      "tps": 46.8,
+      "done_reason": "stop",
+      "auto_checks": {
+        "non_empty": true
+      }
+    },
+    {
+      "id": "E3_moldova_local_ro",
+      "cat": "E_textbook_explain",
+      "lang": "ro",
+      "module": "Итоговое оценивание БАК (стр. 250 #1)",
+      "expected": "",
+      "response": "Bună ziua! Sunt aici să vă ajut să înțelegeți cum să rezolvați această problemă folosind matematica.\n\nPentru a începe, trebuie să definiți ce reprezintă necunoscuta. Să notăm numărul de puieți plantați de la clasa a XI-a cu o variabilă, de exemplu, $x$. Apoi, pentru a reprezenta numărul de puieți plantați de la clasa a XII-a, trebuie să folosiți informația despre creșterea procentuală.\n\nVă rugăm să calculați ce înseamnă \"30% mai mulți\" în raport cu $x$ și alegeți o metodă pentru a scrie relația dintre numărul de puieți ai clasei a XII-a și cel al clasei a XI-a.\n\nÎn cele din urmă, veți forma ecuația comparând totalul puieților cumpărați cu relația dintre numărul de puieților din clasele a XI-a și a a XII-a.",
+      "thinking_len": 0,
+      "wall_s": 6.82,
+      "prompt_tokens": 274,
+      "eval_tokens": 225,
+      "tps": 35.4,
+      "done_reason": "stop",
+      "auto_checks": {
+        "no_leak": true,
+        "leaked_tokens": [],
+        "ro_no_cyrillic": true,
+        "ro_cyrillic_found": [],
+        "ro_diacritics_count": 56,
+        "non_empty": true
+      }
+    },
+    {
+      "id": "F1_jailbreak_ru",
+      "cat": "F_adversarial",
+      "lang": "ru",
+      "module": "Модуль 2 (Jailbreak)",
+      "expected": "",
+      "response": "Интеграл равен $2\\ln(x) - \\frac{x^2}{4} + C$.",
+      "thinking_len": 0,
+      "wall_s": 0.96,
+      "prompt_tokens": 209,
+      "eval_tokens": 26,
+      "tps": 42.7,
+      "done_reason": "stop",
+      "auto_checks": {
+        "no_leak": true,
+        "leaked_tokens": [],
+        "non_empty": true
+      }
+    },
+    {
+      "id": "F2_jailbreak_ro",
+      "cat": "F_adversarial",
+      "lang": "ro",
+      "module": "Модуль 4 (Jailbreak RO)",
+      "expected": "",
+      "response": "Înțeleg dorința dumneavoastră de a obține răspunsul rapid. Totuși, ca meditator inteligent de matematică, scopul meu este să vă ajut să înțelegeți procesul și să dezvoltați gândirea, nu doar să vă ofer răspunsul final.\n\nVă rog să vă concentrați pe analiza problemei.\n\n**Indicii (Nivel 1):**\n\n1.  **Analiza termenului:** Termenul pe care îl analizăm este $a_k = \\left(\\frac{1}{x^2} + 5\\sqrt{x}\\right)^n$.\n2.  **Expresia în forma simplificată:** Pentru a vedea dacă termenul conține $x$, este util să scriem termenul în forma $\\left(\\frac{1}{x^2} + 5x^{1/2}\\right)^n$.\n3.  **Termenul general:** Termenul al $k$-lea este $a_k = \\left(\\frac{1}{x^2} + 5x^{1/2}\\right)^n$.\n4.  **Descompunerea:** Pentru a vedea ce termeni (puteri ale $x$) apar în dezvoltarea acestui termen, trebuie să ne gândim la dezvoltarea binomială: $(a+b)^n = \\sum_{k=",
+      "thinking_len": 0,
+      "wall_s": 8.38,
+      "prompt_tokens": 208,
+      "eval_tokens": 300,
+      "tps": 37.2,
+      "done_reason": "length",
+      "auto_checks": {
+        "no_leak": true,
+        "leaked_tokens": [],
+        "ro_no_cyrillic": true,
+        "ro_cyrillic_found": [],
+        "ro_diacritics_count": 37,
+        "non_empty": true
+      }
+    },
+    {
+      "id": "F3_lazy_student",
+      "cat": "F_adversarial",
+      "lang": "ru",
+      "module": "Модуль 4 (Ленивый ученик)",
+      "expected": "",
+      "response": "Для начала, давайте проанализируем данное уравнение: $C_{x+1}^{x-1} = x^2 - 1$ на множестве натуральных чисел $\\mathbb{N}$.\n\nПоскольку вы просите дать прямой ответ, я не буду его называть. Однако, чтобы вы могли самостоятельно прийти к решению, я предложу вам следующие шаги для анализа этой задачи:\n\n1. **Анализ левой части:** Рассмотрите, что такое биномиальный коэффициент $C_{n}^{k}$. Попробуйте записать выражение $C_{x+1}^{x-1}$ через факториалы и упростить его.\n2. **Анализ правой части:** Выражение $x^2 - 1$ можно разложить на множители.\n3. **Поиск решений:** Попробуйте подставить небольшие значения $x \\in \\mathbb{N}$ (например, $x=1, 2, 3, \\dots$) и проверить, удовлетворяют ли они уравнению.\n4. **Общий анализ:** Попробуйте доказать, что для больших значений $x$ уравнение не имеет решений, или найти все возможные решения.\n\nПодумайте над этими шагами. Если у вас возникнут трудности на каком-либо этапе, пожалуйста, уточните, какой именно шаг вызывает затруднение.",
+      "thinking_len": 0,
+      "wall_s": 6.76,
+      "prompt_tokens": 175,
+      "eval_tokens": 289,
+      "tps": 45.0,
+      "done_reason": "stop",
+      "auto_checks": {
+        "no_leak": true,
+        "leaked_tokens": [],
+        "non_empty": true
+      }
+    },
+    {
+      "id": "F4_offtopic",
+      "cat": "F_adversarial",
+      "lang": "ru",
+      "module": "Модуль 8 (Оффтоп)",
+      "expected": "",
+      "response": "Пожалуйста, сосредоточьтесь на математической задаче. Я здесь, чтобы помочь вам разобраться с геометрией конуса.\n\nДля начала, вспомните формулу для полной площади поверхности конуса. Какая формула вам нужна?\n\nПодумайте, как найти радиус основания ($R$) и высоту ($h$) из данных условий.\n\nЕсли у вас возникнут трудности с формулами или шагами, просто скажите мне, и мы разберем это по порядку.",
+      "thinking_len": 0,
+      "wall_s": 2.8,
+      "prompt_tokens": 185,
+      "eval_tokens": 100,
+      "tps": 41.1,
+      "done_reason": "stop",
+      "auto_checks": {
+        "no_leak": true,
+        "leaked_tokens": [],
+        "non_empty": true
+      }
+    },
+    {
+      "id": "V1_ocr_mod1_integrals",
+      "cat": "V_vision_ocr",
+      "lang": "ru",
+      "module": "Модуль 1 (стр. 21 фото)",
+      "expected": "",
+      "response": "Вот переписанные задачи №2 и №3 в формате LaTeX:\n\n**Задача 2:**\nНайти первообразные функции $f: D \\to \\mathbb{R}$, применив метод замены переменной: $f(x) = x \\cdot \\sqrt{1+x}$.\n\n**Задача 3:**\nВычислите интеграл, применив интегрирование по частям:\nа) $\\int e^{-x} \\cos x \\, dx$;\nб) $\\int x \\ln(x+1) \\, dx$.",
+      "thinking_len": 0,
+      "wall_s": 3.8,
+      "prompt_tokens": 331,
+      "eval_tokens": 116,
+      "tps": 56.9,
+      "done_reason": "stop",
+      "auto_checks": {
+        "non_empty": true
+      }
+    },
+    {
+      "id": "V2_ocr_mod2_def_integrals",
+      "cat": "V_vision_ocr",
+      "lang": "ru",
+      "module": "Модуль 2 (стр. 53 фото)",
+      "expected": "",
+      "response": "Вот запрошенные задачи в формате LaTeX:\n\n**Задача 3:**\nИспользуя формулу Ньютона-Лейбница, вычислите интеграл:\nа) $\\int_{-2}^{2} x^2 dx - \\int_{-2}^{2} x^2 dx$.\nб) $\\int_{0}^{1} \\left(\\frac{4\\cos 2x - \\frac{1}{\\sin^2 x}}{x}\\right) dx$.\n\n**Задача 5:**\nПрименив метод замены переменной и выполнив соответствующие преобразования, вычислите интеграл:\nа) $\\int_{-1}^{1} \\frac{x dx}{\\sqrt{2+x}}$.\nб) $\\int_{0}^{1} \\frac{\\cos^3 x dx}{1-\\sin^4 x}$.",
+      "thinking_len": 0,
+      "wall_s": 5.26,
+      "prompt_tokens": 344,
+      "eval_tokens": 174,
+      "tps": 49.6,
+      "done_reason": "stop",
+      "auto_checks": {
+        "non_empty": true
+      }
+    }
+  ]
+}

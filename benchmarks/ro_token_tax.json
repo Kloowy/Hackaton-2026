@@ -1,0 +1,144 @@
+{
+  "models": {
+    "gemma4:12b": {
+      "template_overhead_tokens": 13,
+      "total_en_tokens": 308,
+      "total_ro_tokens": 441,
+      "total_ru_tokens": 377,
+      "ro_vs_en_tax_pct": 43.2,
+      "ru_vs_en_tax_pct": 22.4,
+      "items": [
+        {
+          "id": "P1_linear",
+          "en": 33,
+          "ro": 46,
+          "ru": 38
+        },
+        {
+          "id": "P2_quadratic",
+          "en": 30,
+          "ro": 45,
+          "ru": 36
+        },
+        {
+          "id": "P3_integral",
+          "en": 30,
+          "ro": 38,
+          "ru": 38
+        },
+        {
+          "id": "P4_finance",
+          "en": 33,
+          "ro": 50,
+          "ru": 40
+        },
+        {
+          "id": "P5_cone",
+          "en": 34,
+          "ro": 41,
+          "ru": 37
+        },
+        {
+          "id": "P6_combinatorics",
+          "en": 21,
+          "ro": 31,
+          "ru": 22
+        },
+        {
+          "id": "P7_probability",
+          "en": 36,
+          "ro": 47,
+          "ru": 40
+        },
+        {
+          "id": "P8_bacovia",
+          "en": 26,
+          "ro": 39,
+          "ru": 37
+        },
+        {
+          "id": "P9_moldova_trees",
+          "en": 37,
+          "ro": 59,
+          "ru": 49
+        },
+        {
+          "id": "P10_socratic",
+          "en": 28,
+          "ro": 45,
+          "ru": 40
+        }
+      ]
+    },
+    "gemma4:e4b": {
+      "template_overhead_tokens": 9,
+      "total_en_tokens": 308,
+      "total_ro_tokens": 441,
+      "total_ru_tokens": 377,
+      "ro_vs_en_tax_pct": 43.2,
+      "ru_vs_en_tax_pct": 22.4,
+      "items": [
+        {
+          "id": "P1_linear",
+          "en": 33,
+          "ro": 46,
+          "ru": 38
+        },
+        {
+          "id": "P2_quadratic",
+          "en": 30,
+          "ro": 45,
+          "ru": 36
+        },
+        {
+          "id": "P3_integral",
+          "en": 30,
+          "ro": 38,
+          "ru": 38
+        },
+        {
+          "id": "P4_finance",
+          "en": 33,
+          "ro": 50,
+          "ru": 40
+        },
+        {
+          "id": "P5_cone",
+          "en": 34,
+          "ro": 41,
+          "ru": 37
+        },
+        {
+          "id": "P6_combinatorics",
+          "en": 21,
+          "ro": 31,
+          "ru": 22
+        },
+        {
+          "id": "P7_probability",
+          "en": 36,
+          "ro": 47,
+          "ru": 40
+        },
+        {
+          "id": "P8_bacovia",
+          "en": 26,
+          "ro": 39,
+          "ru": 37
+        },
+        {
+          "id": "P9_moldova_trees",
+          "en": 37,
+          "ro": 59,
+          "ru": 49
+        },
+        {
+          "id": "P10_socratic",
+          "en": 28,
+          "ro": 45,
+          "ru": 40
+        }
+      ]
+    }
+  }
+}

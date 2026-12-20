@@ -1,0 +1,197 @@
+{
+  "model_tested": "gemma4:12b",
+  "math_grading_ablation": {
+    "cases": 10,
+    "sympy_accuracy_pct": 100.0,
+    "raw_llm_accuracy_pct": 50.0,
+    "sympy_avg_ms": 40.26,
+    "raw_llm_avg_ms": 2488.0,
+    "speedup_factor": 61.8,
+    "rows": [
+      {
+        "id": "M1_sign_trap",
+        "truth": false,
+        "sympy_hit": true,
+        "sympy_ms": 3.88,
+        "raw_llm_hit": true,
+        "raw_llm_reply": "INCORRECT",
+        "raw_ms": 13022.0
+      },
+      {
+        "id": "M2_const_shift_trap",
+        "truth": false,
+        "sympy_hit": true,
+        "sympy_ms": 63.79,
+        "raw_llm_hit": true,
+        "raw_llm_reply": "INCORRECT",
+        "raw_ms": 1339.4
+      },
+      {
+        "id": "M3_antideriv_valid",
+        "truth": true,
+        "sympy_hit": true,
+        "sympy_ms": 275.09,
+        "raw_llm_hit": false,
+        "raw_llm_reply": "INCORRECT",
+        "raw_ms": 1380.3
+      },
+      {
+        "id": "M4_multiroot_reordered",
+        "truth": true,
+        "sympy_hit": true,
+        "sympy_ms": 1.33,
+        "raw_llm_hit": true,
+        "raw_llm_reply": "CORRECT",
+        "raw_ms": 1380.4
+      },
+      {
+        "id": "M5_lost_root",
+        "truth": false,
+        "sympy_hit": true,
+        "sympy_ms": 1.31,
+        "raw_llm_hit": true,
+        "raw_llm_reply": "INCORRECT",
+        "raw_ms": 1241.6
+      },
+      {
+        "id": "M6_moldova_comma_unit",
+        "truth": true,
+        "sympy_hit": true,
+        "sympy_ms": 1.39,
+        "raw_llm_hit": false,
+        "raw_llm_reply": "INCORRECT",
+        "raw_ms": 1359.8
+      },
+      {
+        "id": "M7_eq_equiv",
+        "truth": true,
+        "sympy_hit": true,
+        "sympy_ms": 36.76,
+        "raw_llm_hit": false,
+        "raw_llm_reply": "INCORRECT",
+        "raw_ms": 1415.7
+      },
+      {
+        "id": "M8_subtle_arith",
+        "truth": false,
+        "sympy_hit": true,
+        "sympy_ms": 1.03,
+        "raw_llm_hit": false,
+        "raw_llm_reply": "CORRECT",
+        "raw_ms": 1098.2
+      },
+      {
+        "id": "M9_factor_two",
+        "truth": false,
+        "sympy_hit": true,
+        "sympy_ms": 0.82,
+        "raw_llm_hit": true,
+        "raw_llm_reply": "INCORRECT",
+        "raw_ms": 1286.1
+      },
+      {
+        "id": "M10_exact_constant",
+        "truth": true,
+        "sympy_hit": true,
+        "sympy_ms": 17.17,
+        "raw_llm_hit": false,
+        "raw_llm_reply": "INCORRECT",
+        "raw_ms": 1356.1
+      }
+    ]
+  },
+  "romanian_norm_ablation": {
+    "cases": 10,
+    "deterministic_catch_pct": 100.0,
+    "raw_llm_catch_pct": 50.0,
+    "deterministic_avg_ms": 0.286,
+    "raw_llm_avg_ms": 3060.1,
+    "rows": [
+      {
+        "id": "N1_paronim_speze",
+        "det_hit": true,
+        "det_ms": 1.298,
+        "raw_llm_hit": false,
+        "raw_ms": 2577.7,
+        "raw_reply": "Andrei pleacă în călătoria de cercetare în spețele instituției."
+      },
+      {
+        "id": "N2_paronim_ordinal",
+        "det_hit": true,
+        "det_ms": 0.708,
+        "raw_llm_hit": true,
+        "raw_ms": 2117.1,
+        "raw_reply": "Mi se pare dificil numeralul ordinal, dar îl voi studia."
+      },
+      {
+        "id": "N3_paronim_indolent",
+        "det_hit": true,
+        "det_ms": 0.123,
+        "raw_llm_hit": false,
+        "raw_ms": 3286.2,
+        "raw_reply": "Colegul meu este neglijent, lăsând mereu temele neîmplinite."
+      },
+      {
+        "id": "N4_pleonasm_folclor",
+        "det_hit": true,
+        "det_ms": 0.11,
+        "raw_llm_hit": true,
+        "raw_ms": 2061.7,
+        "raw_reply": "Din folclor știu cum trebuie să se întâmple."
+      },
+      {
+        "id": "N5_pleonasm_ghid",
+        "det_hit": true,
+        "det_ms": 0.121,
+        "raw_llm_hit": true,
+        "raw_ms": 2446.3,
+        "raw_reply": "Avem nevoie de un ghid și ne vom grupa."
+      },
+      {
+        "id": "N6_calc_rezultat",
+        "det_hit": true,
+        "det_ms": 0.092,
+        "raw_llm_hit": true,
+        "raw_ms": 2882.0,
+        "raw_reply": "În concluzie, autorul face o analiză a societății."
+      },
+      {
+        "id": "N7_calc_importanta",
+        "det_hit": true,
+        "det_ms": 0.113,
+        "raw_llm_hit": false,
+        "raw_ms": 2126.7,
+        "raw_reply": "Această problemă are o mare importanță pentru Moldova."
+      },
+      {
+        "id": "N8_norma_vroiam",
+        "det_hit": true,
+        "det_ms": 0.108,
+        "raw_llm_hit": false,
+        "raw_ms": 2232.2,
+        "raw_reply": "Vreau să-ți spun că cartea are doar două capitole."
+      },
+      {
+        "id": "N9_norma_datorita",
+        "det_hit": true,
+        "det_ms": 0.093,
+        "raw_llm_hit": true,
+        "raw_ms": 1827.3,
+        "raw_reply": "Am întârziat la examen din cauza ploii abundente."
+      },
+      {
+        "id": "N10_cacofonie",
+        "det_hit": true,
+        "det_ms": 0.089,
+        "raw_llm_hit": false,
+        "raw_ms": 9044.1,
+        "raw_reply": "Ca coleg, te sfătuiesc să verifici atent enunțul.\n\n*(Notă: Propoziția oferită de tine este corectă din punct de vedere n"
+      }
+    ]
+  },
+  "handwriting_photo_ablation": {
+    "note": "Measured on 3 realistic squared-grid notebook photos (9th/12th grade)",
+    "direct_vlm_grading_accuracy_pct": 33.3,
+    "hybrid_ocr_plus_sympy_accuracy_pct": 100.0
+  }
+}

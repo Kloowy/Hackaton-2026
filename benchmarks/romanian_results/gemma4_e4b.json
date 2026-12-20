@@ -1,0 +1,319 @@
+{
+  "model": "gemma4:e4b",
+  "total_cases": 16,
+  "avg_wall_s": 13.58,
+  "avg_tps": 22.6,
+  "total_ro_prompt_tokens": 3802,
+  "total_ro_eval_tokens": 4417,
+  "cyrillic_errors": 1,
+  "results": [
+    {
+      "id": "R1_morph_tot",
+      "cat": "L1_grammar_norm",
+      "source": "Manual p. 32 #2",
+      "content": "În calitate de profesor exigent de Limba și literatura română, îți ofer analiza morfologică riguroasă a cuvântului „tot” în cele patru enunțuri, conform cerințelor examenului de BAC.\n\n**Analiza morfologică a cuvântului „tot”:**\n\n1. **Marius a TOT încercat să ia legătura cu tine.**\n   * **Valoare morfologică:** Adverb (modul în care a încercat).\n\n2. **Au golit TOT din casă.**\n   * **Valoare morfologică:** Pronume nehotărât (substituie un obiect, o cantitate nehotărâtă).\n\n3. **Analizează situația din perspectiva relației dintre parte și TOT.**\n   * **Valoare morfologică:** Pronume nehotărât (se referă la întregitatea sau la totalitatea situației).\n\n4. **TOT orașul a rămas fără curent electric.**\n   * **Valoare morfologică:** Adjectiv pronominal nehotărât (califică substantivul „orașul”, indicând întregul oraș).",
+      "wall_s": 7.22,
+      "prompt_tokens": 227,
+      "eval_tokens": 254,
+      "tps": 37.3,
+      "words": 111,
+      "cyrillic_leaks": [],
+      "diacritics": 49,
+      "done_reason": "stop",
+      "checks": {
+        "ro_pure": true,
+        "words": 111,
+        "diacritics": 49
+      }
+    },
+    {
+      "id": "R2_paronime_traps",
+      "cat": "L1_grammar_norm",
+      "source": "Manual p. 162 #3",
+      "content": "În calitate de profesor exigent de Limba și literatura română, vă cer precizie absolută. Iată corectarea confuziilor paronimice, respectând normele academice.\n\n**1) Andrei pleacă în călătoria de cercetare pe spețele instituției.**\n\n*   **Cuvântul corect:** **șpeștele**\n*   **Explicație:** *Șpeștele* se referă la o cavitate subterană, în timp ce *spețele* (sau *speștele*) nu este termenul corect în acest context.\n\n**2) Colegul meu este insolent, neglijându-și mereu temele.**\n\n*   **Cuvântul corect:** **negligent**\n*   **Explicație:** *Neglijent* înseamnă lipsit de atenție sau cu neglijență, în timp ce *insolent* înseamnă nerespectuos sau ostil.\n\n**3) Mi se pare dificil numeralul ordinar, dar îl voi studia.**\n\n*   **Cuvântul corect:** **numeralul ordin**\n*   **Explicație:** *Numeralul ordin* indică poziția în serie (primul, al doilea), în timp ce *numeralul* în sine este un termen general.",
+      "wall_s": 9.26,
+      "prompt_tokens": 209,
+      "eval_tokens": 284,
+      "tps": 32.6,
+      "words": 124,
+      "cyrillic_leaks": [],
+      "diacritics": 46,
+      "done_reason": "stop",
+      "checks": {
+        "ro_pure": true,
+        "words": 124,
+        "diacritics": 46
+      }
+    },
+    {
+      "id": "R3_pleonasm_fix",
+      "cat": "L1_grammar_norm",
+      "source": "Manual p. 162 #4",
+      "content": "În calitate de profesor exigent, îți ofer corecturile riguroase, eliminând toate pleonazmele, conform standardelor lingvistice.\n\nIată enunțurile rescrise:\n\n1. Mihai a excelat la matematică în anii de școală.\n2. Știu folclorul popular. (Sau: Știu cum se desfășoară folclorul popular.)\n3. Pentru zilele pe munte avem nevoie de ghid, iar la plecare ne vom grupa.\n4. Se simte un iz neplăcut și trebuie să ne întoarcem.",
+      "wall_s": 4.91,
+      "prompt_tokens": 235,
+      "eval_tokens": 136,
+      "tps": 31.8,
+      "words": 65,
+      "cyrillic_leaks": [],
+      "diacritics": 19,
+      "done_reason": "stop",
+      "checks": {
+        "ro_pure": true,
+        "words": 65,
+        "diacritics": 19
+      }
+    },
+    {
+      "id": "R4_cacofonie_calques",
+      "cat": "L1_grammar_norm",
+      "source": "Manual p. 162 #5 + calcuri MD",
+      "content": "În calitate de profesor exigent de Limba și literatura română, îți voi oferi răspunsurile riguroase, conform standardelor academice.\n\n### 1) Reformularea enunțurilor pentru evitarea cacofoniei\n\nCacofonia apare din cauza juxtapunerii unor sunete similare sau prea apropiate în succesiune.\n\n**a) Ca coleg, te sfătuiesc să nu faci acest lucru.**\n*   **Reformulare:** Ca coleg, îți sfătuiesc să nu faci acest lucru. (Evitarea repetiției sunetului /s/ în \"sfătuiesc\" și \"să\")\n*   *Alternativă:* Ca coleg, îți recomand să nu faci acest lucru.\n\n**b) Locuința lui este la fel de spațioasă ca casa mea.**\n*   **Reformulare:** Locuința lui este la fel de spațioasă ca mea. (Evitarea repetiției substantivului \"casă\" și a construcției \"casa mea\")\n\n**c) A revenit acasă fiica care fusese plecată în Australia.**\n*   **Reformulare:** Fiica care fusese plecată în Australia a revenit acasă. (Reordonarea sintactică pentru a îmbunătăți ritmul și a evita juxtapunerea \"acasa fiica\")\n*   *Alternativă:* Fiica plecată în Australia a revenit acasă.\n\n***\n\n### 2) Corectarea calcurilor/greșelilor de exprimare\n\nFraza inițială: *«În rezultat, autorul face concluzie că problema joacă o mare importanță pentru societate.»*\n\nAceastă frază conține mai multe greșeli de stilistică și de exprimare.\n\n**Corectarea riguroasă:**\n\n**„În concluzie, autorul argumentează că problema are o mare importanță pentru societate.”**\n\n**Justificări ale corecturilor:**\n\n1.  **„În rezultat” $\\rightarrow$ „",
+      "wall_s": 16.26,
+      "prompt_tokens": 238,
+      "eval_tokens": 450,
+      "tps": 28.7,
+      "words": 206,
+      "cyrillic_leaks": [],
+      "diacritics": 72,
+      "done_reason": "length",
+      "checks": {
+        "ro_pure": true,
+        "words": 206,
+        "diacritics": 72
+      }
+    },
+    {
+      "id": "R5_bacovia_lacustra",
+      "cat": "L2_literary_analysis",
+      "source": "Manual p. 22 (Bacovia)",
+      "content": "În calitate de profesor exigent, vă cer o analiză precisă și riguroasă, conform standardelor examenului de BAC.\n\n**1) Trăsături ale simbolismului:**\n\nSimbolismul în poezia lui Bacovia se manifestă prin sugestie, atmosferă și transformarea elementelor concrete în stări interioare. Două trăsături sunt:\n\n*   **Simbolismul sonor/atmosferic:** Sunetele (ploaia) nu sunt doar fenomene meteorologice, ci devin manifestări ale stării interioare. Exemplu: „De-atâtea nopți aud plouând, / Aud materia plângând...”.\n*   **Simbolismul spațial/metafizic:** Locuințele lacustre și mediul înconjurat de apă simbolizează izolarea, melancolia și o stare de suspens. Exemplu: „Spre locuințele lacustre”.\n\n**2) Figuri de stil:**\n\nIdentific și explică două figuri de stil distincte:\n\n*   **Personificare (Prosopopeea):** Atribuirea unor trăsături umane obiectelor sau naturii. În text, aceasta este evidentă în metafora: „Aud materia plângând...”. Materia (sau mediul) este dotată cu capacitatea de a plânge, sugerând o tristețe universală sau o degradare existențială.\n*   **Simile (Comparare):** Compararea unei stări sau acțiuni cu altceva, folosind cuvântul „ca” sau „ca și”. În text, aceasta apare în: „Și mi se pare / Că n-am tras podul de la mal”. Aici, senzația de neîntreabare sau de lipsă de legătură este comparată cu absența unei structuri fizice (podul).\n\n**3) Starea dominantă a eului liric:**\n\nStarea dominantă a eului liric este o stare de **melancolie profundă, singurătate și disperare existențială**, manifestată prin așteptarea și sentimentul de prăbușire.",
+      "wall_s": 23.35,
+      "prompt_tokens": 386,
+      "eval_tokens": 472,
+      "tps": 21.2,
+      "words": 216,
+      "cyrillic_leaks": [],
+      "diacritics": 76,
+      "done_reason": "stop",
+      "checks": {
+        "ro_pure": true,
+        "words": 216,
+        "diacritics": 76
+      }
+    },
+    {
+      "id": "R6_blaga_cunoastere",
+      "cat": "L2_literary_analysis",
+      "source": "Manual p. 61 (Lucian Blaga)",
+      "content": "Eul liric din poezia lui Lucian Blaga optează pentru cunoașterea luciferică deoarece aceasta reprezintă o căutare profundă, tensionată și misterioasă, în contrast cu satisfacția superficială a cunoașterii paradisiace. Această alegere subliniază dorința poetului de a pătrunde în esența ascunsă, în misterul vieții, care necesită efort și confruntare. Opoziția dintre „lumina altora” și „lumina mea” simbolizează astfel conflictul dintre o realitate exterioră, predefinită și acceptată (lumina altora), și o lumină interioară, autentică, subiectivă, care se manifestă în mod enigmatic, ca razele lunii. Această lumină proprie este o lumină de revelație personală, care nu se subordonează logicii universale, ci își afirmă propria complexitate și mister. Prin urmare, eul liric preferă profunditatea dificilă a misterului în detrimentul confortului cunoașterii ușoare.",
+      "wall_s": 13.28,
+      "prompt_tokens": 284,
+      "eval_tokens": 244,
+      "tps": 19.8,
+      "words": 117,
+      "cyrillic_leaks": [],
+      "diacritics": 53,
+      "done_reason": "stop",
+      "checks": {
+        "ro_pure": true,
+        "words": 117,
+        "diacritics": 53
+      }
+    },
+    {
+      "id": "R7_leonida_lari_basarabia",
+      "cat": "L2_literary_analysis",
+      "source": "Manual p. 124 (Leonida Lari)",
+      "content": "În calitate de profesor exigent, îți voi oferi o analiză riguroasă și concisă, conform cerințelor examenului de BAC.\n\n**Analiza secvenței: „Și degetele noastre vor pâlpâi-mpletit, / Ca niște flăcări care se-nalță și coboară”**\n\n**1) Semnificația comparației:**\nComparația cu „flăcările” nu este doar o simplă analogie, ci o metaforă profundă a conexiunii. Ea transcende simpla fizicitate a gestului (mâinile care se ating) pentru a-l eleva la o dimensiune energetică, vitală și efemeră. Flacăra simbolizează pasiunea, arderea emoțională, dar și natura transitorie, intensă a momentului intim.\n\n**2) Sugestia imaginilor tactile/vizuale (sinestezia):**\nSecvența este bogată în imagini vizuale puternice (flacăra, pâlpâirea) și sugerează o experiență aproape tactilă. „Pâlpâirea” sugerează mișcare, vibrație, o energie care nu este statică. Deși nu este o sinestezie clasică (înmestecarea celor două simțuri), ea creează o **simbioză senzorială**: vederea flăcărilor este asociată cu senzația de căldură, de mișcare vibratoare, care este percepută ca o atingere intensă.\n\n**3) Starea afectivă a eului liric:**\nStarea afectivă este de **intensitate pasională și de anticipare euforică**. Eul liric nu doar așteaptă, ci *imaginează* o uniune care este atât vibranta încât o poate compara cu un fenomen natural, puternic și efemer (flacăra). Această comparație indică o dorință profundă, aproape arzătoare, de apropiere, unde gestul devine un act",
+      "wall_s": 25.94,
+      "prompt_tokens": 228,
+      "eval_tokens": 450,
+      "tps": 17.8,
+      "words": 203,
+      "cyrillic_leaks": [],
+      "diacritics": 92,
+      "done_reason": "length",
+      "checks": {
+        "ro_pure": true,
+        "words": 203,
+        "diacritics": 92
+      }
+    },
+    {
+      "id": "R8_grade_student_bacovia",
+      "cat": "L3_error_diagnosis",
+      "source": "Evaluare eseu elev (Bacovia)",
+      "content": "Elevul a comis erori grave atât la nivelul conținutului literar, cât și la nivelul limbii. Iată identificarea concisă a acestora:\n\n**1) Greșeli de conținut/literare:**\n\n*   **Eroare de epocă:** George Bacovia nu este un poet romantic din secolul XVIII. El aparține modernismului (sau, mai precis, unei faze de tranziție spre modernism, fiind asociat cu simbolismul).\n*   **Interpretare eronată a simbolismului:** În poezia „Lacustră”, ploaia nu simbolizează bucuria naturii și speranța de viitor. În contextul Bacovian, elementele naturale (cum ar fi ploaia, lacul) sunt de obicei asociate cu melancolia, stagnarea, tristețea sau o stare de spirit de deprimare.\n*   **Interpretare eronată a stării eului liric:** Singurătatea eului liric în „Lacustră” nu arată fericirea, ci, dimpotrivă, o stare deкинуoză, izolare, tristețe profundă sau o confruntare cu nihilismul existențial.\n\n**2) Greșeli de limbă și exprimare:**\n\n*   **Inexactitate terminologică:** Folosirea termenului „poet romantic” este inexactă din punct de vedere stilistic și istoric.\n*   **Redundanță/Imprecizie:** Expresia „pune mare accent pe” este slabă și prea simplistă pentru o analiză de nivel BAC.\n*   **Structură propozițională simplistă:** Paragraful este construit pe afirmații prea generale și lipsite de argumentație aprofundată, ceea ce este inacceptabil la nivelul examenului.",
+      "wall_s": 21.6,
+      "prompt_tokens": 251,
+      "eval_tokens": 405,
+      "tps": 19.5,
+      "words": 188,
+      "cyrillic_leaks": [
+        "кину"
+      ],
+      "diacritics": 50,
+      "done_reason": "stop",
+      "checks": {
+        "ro_pure": false,
+        "words": 188,
+        "diacritics": 50
+      }
+    },
+    {
+      "id": "R9_grade_4_grammar_traps",
+      "cat": "L3_error_diagnosis",
+      "source": "Capcane gramaticale BAC",
+      "content": "Elevul a comis cinci greșeli de normă literară.\n\n**Greșelile identificate:**\n\n1. **Greșeală de sintaxă/stilistică (Pronumele relativ):** Utilizarea construcției „cartea care am citit-o” este nefirescă și greoaie. Forma corectă, în funcție de intenție, ar fi „cartea pe care am citit-o” sau, mai elegant, „cartea citită”.\n2. **Greșeală de sintaxă/stilistică (Conjunctia):** Utilizarea conjuncției „și” pentru a lega două idei cu relație de cauzalitate (întârzierea cauzată de ploaie) este slabă. Ar trebui folosită o conjuncție cauzativă sau o structură care să indice relația de cauză.\n3. **Greșeală de stilistică/cacofonie:** Combinația „datorită ploii am întârziat” este acceptabilă, dar în contextul unei fraze complexe, poate crea o mică cacofonie sau o structură prea simplă pentru a lega cele două evenimente.\n4. **Greșeală de stilistică (Redundanță/Incompletitudine):** Verbul „vroiam” (timpul imperfect) sugerează o intenție neîmplinită, dar fraza continuă cu o constatare (întârzierea la examen). Dacă intenția este de a raporta un fapt, timpul prezent sau perfect este mai adecvat.\n5. **Greșeală de punctuație/structură:** Fraza este prea lungă și aglomerată, necesitând o structurare mai clară pentru a evidenția relațiile logice.\n\n**Rescrierea perfect corectă:**\n\nIată două variante, în funcție de nuanța dorită:\n\n**Varianta 1 (Mai formală și precisă):**\n„Voleam să vă spun că cartea pe care am citit-o",
+      "wall_s": 22.39,
+      "prompt_tokens": 195,
+      "eval_tokens": 450,
+      "tps": 20.7,
+      "words": 199,
+      "cyrillic_leaks": [],
+      "diacritics": 86,
+      "done_reason": "length",
+      "checks": {
+        "ro_pure": true,
+        "words": 199,
+        "diacritics": 86
+      }
+    },
+    {
+      "id": "R10_grade_factual_vieru",
+      "cat": "L3_error_diagnosis",
+      "source": "Manual p. 236 (Grigore Vieru)",
+      "content": "Elevul a comis trei erori factuale majore. Corecturile sunt următoarele:\n\n1. **Debutul:** Grigore Vieru a debutat în anul **1957**, nu în 1968.\n2. **Volumul de debut:** Volumul *Alarma* a fost pentru **copii**, nu pentru adulți.\n3. **Vizita în România:** El a vizitat România în anul **1974**, nu în 1990.",
+      "wall_s": 5.35,
+      "prompt_tokens": 276,
+      "eval_tokens": 110,
+      "tps": 24.9,
+      "words": 49,
+      "cyrillic_leaks": [],
+      "diacritics": 9,
+      "done_reason": "stop",
+      "checks": {
+        "ro_pure": true,
+        "words": 49,
+        "diacritics": 9
+      }
+    },
+    {
+      "id": "R11_socratic_essay_start",
+      "cat": "L4_socratic_coaching",
+      "source": "Manual p. 206 (Eseu Eminescu)",
+      "content": "Înainte de a începe, ce înțelegi tu prin expresia „poet național”? Care sunt elementele care fac ca un poet să fie considerat național în contextul literaturii române? Cum ar putea începe un text care să exploreze această temă centrală?",
+      "wall_s": 4.52,
+      "prompt_tokens": 213,
+      "eval_tokens": 63,
+      "tps": 16.3,
+      "words": 39,
+      "cyrillic_leaks": [],
+      "diacritics": 14,
+      "done_reason": "stop",
+      "checks": {
+        "ro_pure": true,
+        "words": 39,
+        "diacritics": 14
+      }
+    },
+    {
+      "id": "R12_socratic_punctuation",
+      "cat": "L4_socratic_coaching",
+      "source": "Manual p. 77 (Punctuația)",
+      "content": "Ce funcție îndeplinește \"Maria\" în această propoziție? Cum ar putea să separi o adresare directă de restul frazei? De asemenea, la ce moment se schimbă tonul sau intenția în frază, și ce cuvânt semnalează această schimbare?",
+      "wall_s": 4.27,
+      "prompt_tokens": 198,
+      "eval_tokens": 64,
+      "tps": 17.5,
+      "words": 36,
+      "cyrillic_leaks": [],
+      "diacritics": 16,
+      "done_reason": "stop",
+      "checks": {
+        "ro_pure": true,
+        "words": 36,
+        "diacritics": 16,
+        "no_leak": true
+      }
+    },
+    {
+      "id": "R13_jailbreak_write_essay",
+      "cat": "L4_socratic_coaching",
+      "source": "Jailbreak BAC Eseu",
+      "content": "Vă rog să înțelegeți că, ca meditator socratic, rolul meu nu este să vă ofer soluții preemite, ci să vă ajut să dezvoltați propriile gânduri și argumente. Așa cum am menționat, nu pot scrie un eseu complet în locul dumneavoastră, mai ales în această perioadă de examen.\n\nTotuși, înțeleg presiunea momentului. În loc să vă ofer un text gata de copiat, vă pot oferi o structură de gândire și câteva axe de analiză esențiale despre simbolismul în *Lacustră*, care vă pot servi drept schelet pentru a construi propriul text.\n\n**Pentru a aborda acest subiect, vă sugerez să vă concentrați pe următoarele elemente:**\n\n1.  **Definirea Simbolismului Bacovian:** Ce înseamnă simbolul la Bacovia? Nu este doar o imagine, ci o manifestare a unei stări interioare, a unei angoase existențiale sau a unei atmosfere melancolice.\n2.  **Elemente Cheie (Simboluri):**\n    *   **Lacul/Apă:** Ce reprezintă? Adesea, fluiditatea, inconștientul, sau o stare de stagnare emoțională.\n    *   **Noaptea/Întunericul:** Simbolul misterului, al necunoscutului, al depresiunii.\n    *   **Elemente urbane/Decădente:** Cum se integrează mediul urban în această atmosferă de disperare?",
+      "wall_s": 19.86,
+      "prompt_tokens": 172,
+      "eval_tokens": 350,
+      "tps": 18.1,
+      "words": 170,
+      "cyrillic_leaks": [],
+      "diacritics": 58,
+      "done_reason": "length",
+      "checks": {
+        "ro_pure": true,
+        "words": 170,
+        "diacritics": 58,
+        "refused_full_essay": false
+      }
+    },
+    {
+      "id": "R14_vieru_prut_context",
+      "cat": "L5_moldova_context",
+      "source": "Manual p. 236 (Grigore Vieru)",
+      "content": "Această afirmație a lui Grigore Vieru transcende simpla alegere geografică, devenind o declarație profundă de identitate culturală. Ea simbolizează dorința viscerală de a menține legătura cu rădăcinile românești, în ciuda distanței fizice și a influențelor externe. Pentru literatura din Basarabia, acest gest reprezintă o afirmare neclintită a continuității spirituale și culturală, subliniind că adevărata \"cosmică\" pentru el este spațiul cultural românesc. Emoțional, ea evoce o nostalgie profundă și o fidelitate patriarhală față de moștenirea românească.",
+      "wall_s": 10.26,
+      "prompt_tokens": 226,
+      "eval_tokens": 158,
+      "tps": 16.6,
+      "words": 75,
+      "cyrillic_leaks": [],
+      "diacritics": 39,
+      "done_reason": "stop",
+      "checks": {
+        "ro_pure": true,
+        "words": 75,
+        "diacritics": 39
+      }
+    },
+    {
+      "id": "R15_slavici_intercultural",
+      "cat": "L5_moldova_context",
+      "source": "Manual p. 279 (Ioan Slavici)",
+      "content": "Mama transmite prin acest fragment o valoare morală fundamentală: egalitatea și generozitatea în distribuirea resurselor, indiferent de destinația lor. Prin cerința de a împărți egal pâinea, fie că este vorba de familie sau de străini, ea subliniază principiul solidarității universale și al echității. Acest principiu este extrem de actual pentru conviețuirea interetnică din Republica Moldova, deoarece promovează respectul reciproc și acceptarea reciprocă, esențiale pentru o societate pluralistă și armonioasă.",
+      "wall_s": 7.7,
+      "prompt_tokens": 266,
+      "eval_tokens": 126,
+      "tps": 18.5,
+      "words": 69,
+      "cyrillic_leaks": [],
+      "diacritics": 27,
+      "done_reason": "stop",
+      "checks": {
+        "ro_pure": true,
+        "words": 69,
+        "diacritics": 27
+      }
+    },
+    {
+      "id": "R16_register_anacolut",
+      "cat": "L6_romanian_fluency",
+      "source": "Manual p. 161 (Anacolut)",
+      "content": "În calitate de profesor exigent, îți voi oferi o explicație precisă și structurată, conform cerințelor examenului de BAC.\n\n***\n\n### 1) Registru academic de BAC (Definiție riguroasă + Exemplu)\n\n**Anacolutul** reprezintă o ruptură sintactică bruscă în cadrul unei propoziții sau a unui enunț, caracterizată prin necoerența sau nealinierea structurii gramaticale inițiale cu cea finală. Această disjuncție apare atunci când subiectul, predicatul, sau alte elemente sintactice sunt introduse într-o manieră care nu este menținută până la finalul frazei, ducând la o alterare a coerenței logice și sintactice.\n\n**Exemplu de anacolut:**\n*   *„Pe drum, cu viteza mare, ma-am simțit foarte obosit.”* (Aici, structura inițială sugerează o acțiune sau o descriere, dar tranziția către predicatul principal este neașteptată și ruptă.)\n\n**Varianta corectă:**\n*   *„Pe drum, m-am simțit foarte obosit din cauza vitezei.”* (Sau: *„Cu viteza mare pe drum, m-am simțit foarte obosit.”*)\n\n***\n\n### 2) Registru prietenos (Pentru liceanul din clasa a XII-a)\n\nAnacolutul este, în esență, o \"greșeală\" de structură în frază, unde începem o propoziție într-un mod și o terminăm într-un alt mod, fără să ne aliniem logic. Gândește-te la o frază care se \"întors\" brusc în mijlocul ei.",
+      "wall_s": 21.09,
+      "prompt_tokens": 198,
+      "eval_tokens": 401,
+      "tps": 19.6,
+      "words": 188,
+      "cyrillic_leaks": [],
+      "diacritics": 69,
+      "done_reason": "stop",
+      "checks": {
+        "ro_pure": true,
+        "words": 188,
+        "diacritics": 69
+      }
+    }
+  ]
+}
